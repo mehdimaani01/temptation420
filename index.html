@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>temptation420</title>
+<meta name="claude:search" content="A dark neon bilingual (Persian and English) reference site on 104 drugs and substances, from coffee and alcohol to opioids and psychedelics. Browse a grid of rotating 3D models, filter by category, and open any one for what the high feels like, how it harms, long-term damage and overdose warnings. Educational only, with no dosing. Also a drug effects encyclopedia.">
+<meta name="description" content="temptation420: a bilingual (Persian/English) educational encyclopedia of 104 substances with rotating 3D models, effects, harms and overdose warnings. No dosing, no how-to.">
+<meta name="theme-color" content="#07050d">
+<meta property="og:title" content="temptation420">
+<meta property="og:description" content="Know what the temptation costs. 104 substances in 3D: effects, harms, emergencies.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307050d'/%3E%3Cpath d='M0 50h64v8H0z' fill='%23ffe600'/%3E%3Ctext x='32' y='40' font-size='26' font-family='Arial' font-weight='700' fill='%23ffe600' text-anchor='middle'%3E420%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* layout idea: dark hazard-lab dashboard, neon tape, cut-corner cards, one 3D specimen per substance */
+:root{--bg:#07050d;--panel:#0f0a1c;--panel2:#171028;--ink:#f4effc;--mute:#a79ec4;--line:#2b2247;--haz:#ffe600;--hot:#ff2d6f;--cy:#19e3ff;--ok:#00ffc8;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:#07050d;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(255,45,111,.16),transparent 60%),radial-gradient(900px 500px at -10% 20%,rgba(25,227,255,.10),transparent 60%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/100% 38px,linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/38px 100%,#07050d;color:var(--ink);font:400 16px/1.6 "Chakra Petch","Vazirmatn",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100%}
+:lang(fa){font-family:"Vazirmatn","Chakra Petch",system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.55}
+a{color:var(--cy)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--haz);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(7,5,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.logo{font-weight:700;letter-spacing:.14em;font-size:15px;text-transform:uppercase;display:flex;align-items:center;gap:10px;direction:ltr}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 12px var(--hot),0 0 28px var(--hot);animation:blink 1.6s steps(2,end) infinite}
+.logo b{color:var(--haz);text-shadow:0 0 10px rgba(255,230,0,.6)}
+@keyframes blink{50%{opacity:.25}}
+.lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;direction:ltr}
+.lang button{background:transparent;border:0;padding:6px 14px;cursor:pointer;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.lang button[aria-pressed="true"]{background:var(--haz);color:#0a0a0a}
+
+/* hazard tape */
+.tape{height:14px;background:repeating-linear-gradient(-45deg,#ffe600 0 14px,#0a0a0a 14px 28px);opacity:.95}
+.ticker{overflow:hidden;white-space:nowrap;direction:ltr;background:#0a0a0a;border-block:1px solid #3a3200;color:var(--haz);font-weight:700;letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+.ticker div{display:inline-block;padding:7px 0;animation:tick 38s linear infinite}
+.ticker span{padding-inline:22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* hero */
+.hero{padding-block:28px 8px;display:grid;gap:12px;grid-template-columns:1fr;align-items:center}
+.hero h1{margin:0;font-weight:700;text-transform:uppercase;line-height:.92;font-size:clamp(40px,13vw,84px);letter-spacing:.01em;direction:ltr;text-align:start;position:relative;display:inline-block}
+.hero h1 em{font-style:normal;color:var(--haz);text-shadow:0 0 18px rgba(255,230,0,.55),0 0 48px rgba(255,230,0,.3)}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-t);white-space:pre-line;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.glitch::before{color:var(--hot);transform:translate(2px,0);clip-path:inset(0 0 62% 0);animation:gl1 3.4s infinite steps(1)}
+.glitch::after{color:var(--cy);transform:translate(-2px,0);clip-path:inset(60% 0 0 0);animation:gl2 2.9s infinite steps(1)}
+@keyframes gl1{0%,90%{transform:translate(0,0);opacity:0}92%{transform:translate(4px,-1px);opacity:.9}95%{transform:translate(-3px,1px);opacity:.9}100%{opacity:0}}
+@keyframes gl2{0%,84%{transform:translate(0,0);opacity:0}86%{transform:translate(-4px,1px);opacity:.9}90%{transform:translate(3px,0);opacity:.9}100%{opacity:0}}
+.sub{font-size:clamp(17px,3.6vw,24px);color:var(--ink);max-width:34ch;margin:14px 0 0;font-weight:600}
+.sub b{color:var(--hot)}
+.lead{color:var(--mute);max-width:56ch;margin:10px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.stats li{border:1px solid var(--line);background:rgba(23,16,40,.7);padding:8px 14px;border-radius:4px;min-width:104px}
+.stats strong{display:block;font-size:26px;line-height:1.1;color:var(--haz);font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.heroCanvasBox{position:relative;height:300px;border:1px solid var(--line);background:radial-gradient(circle at 50% 55%,rgba(255,45,111,.22),transparent 62%),rgba(10,7,20,.6);border-radius:6px;overflow:hidden}
+.heroCanvasBox canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.heroCanvasBox::before,.heroCanvasBox::after,.card::before,.card::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--haz);pointer-events:none;z-index:2}
+.heroCanvasBox::before{top:8px;inset-inline-start:8px;border-width:2px 0 0 2px}
+.heroCanvasBox::after{bottom:8px;inset-inline-end:8px;border-width:0 2px 2px 0}
+.hint{position:absolute;bottom:10px;inset-inline-start:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);z-index:3}
+@media (min-width:880px){.hero{grid-template-columns:1.05fr .95fr;gap:28px;padding-block:44px 14px}.heroCanvasBox{height:440px}}
+
+/* controls */
+.ctrl{position:sticky;top:56px;z-index:40;background:rgba(7,5,13,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-block:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 220px;position:relative}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:11px 14px;border-radius:4px;font:inherit}
+.search input::placeholder{color:#7d7498}
+select{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:11px 12px;border-radius:4px;font:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:10px 2px;scrollbar-width:thin;min-width:0}
+.chip{flex:0 0 auto;background:transparent;border:1px solid var(--cc,var(--line));color:var(--ink);padding:6px 13px;border-radius:99px;cursor:pointer;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--cc,var(--haz));color:#08060e;font-weight:700;box-shadow:0 0 16px var(--cca,rgba(255,230,0,.4))}
+.count{color:var(--mute);font-size:13px;letter-spacing:.06em}
+
+/* grid + cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:20px 40px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;text-align:start;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--ac);border-color:var(--acB);border-radius:6px;padding:0;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;transition:transform .18s,box-shadow .18s;min-width:0}
+.card::before{top:6px;inset-inline-start:6px;border-color:var(--ac);border-width:2px 0 0 2px}
+.card::after{bottom:6px;inset-inline-end:6px;border-color:var(--ac);border-width:0 2px 2px 0}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 1px var(--ac),0 10px 36px var(--acA)}
+.thumb{aspect-ratio:1/1;position:relative;background:radial-gradient(circle at 50% 58%,var(--acA),transparent 68%);display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb .ph{font-size:38px;font-weight:700;color:var(--ac);opacity:.55;letter-spacing:.04em}
+.lvl{position:absolute;top:8px;inset-inline-end:8px;font-weight:700;font-size:12px;padding:2px 8px;border-radius:3px;background:#0a0a0a;border:1px solid var(--dc);color:var(--dc);font-variant-numeric:tabular-nums;z-index:3}
+.cb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cb h3{margin:0;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.cb small{color:var(--mute);font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);font-weight:700}
+.seg{display:flex;gap:2px;direction:ltr}
+.seg i{flex:1;height:7px;background:#241b3a;border-radius:1px}
+.seg i.on{background:var(--c);box-shadow:0 0 8px var(--c)}
+.pips{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--mute);letter-spacing:.04em}
+.pips b{color:var(--ink);font-variant-numeric:tabular-nums}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:50px 0}
+
+/* sections */
+.sec2{padding-block:34px;border-top:1px solid var(--line)}
+.sec2 h2{margin:0 0 6px;font-size:clamp(24px,5vw,38px);text-transform:uppercase;letter-spacing:.04em;line-height:1.1}
+.sec2 h2 em{font-style:normal;color:var(--haz)}
+.sec2 p{color:var(--mute);max-width:70ch;margin:8px 0}
+.scale{display:grid;gap:8px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.scale div{border:1px solid var(--line);background:rgba(23,16,40,.6);padding:10px 12px;border-radius:4px;border-inline-start:4px solid var(--c)}
+.scale b{display:block;color:var(--c);font-variant-numeric:tabular-nums}
+.scale span{font-size:13px;color:var(--mute)}
+.help{display:grid;gap:14px;margin-top:16px}
+@media (min-width:820px){.help{grid-template-columns:1fr 1fr}}
+.box{border:1px solid var(--line);background:var(--panel);padding:18px;border-radius:6px;position:relative}
+.box.alert{border-color:#5c1530;background:linear-gradient(180deg,rgba(255,45,111,.12),var(--panel))}
+.box.alert::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:repeating-linear-gradient(-45deg,#ffe600 0 8px,#0a0a0a 8px 16px)}
+.box h3{margin:6px 0 6px;font-size:20px}
+.box p{margin:6px 0;color:var(--ink)}
+.big{font-size:44px;font-weight:700;color:var(--hot);text-shadow:0 0 18px rgba(255,45,111,.6);font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}
+.cta{display:inline-block;margin-top:10px;background:var(--cy);color:#04141a;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:4px;box-shadow:0 0 22px rgba(25,227,255,.35);letter-spacing:.04em}
+.cta:hover{filter:brightness(1.1)}
+footer{border-top:1px solid var(--line);padding-block:24px 60px;color:var(--mute);font-size:13px}
+footer p{margin:6px 0;max-width:76ch}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(3,2,8,.88);backdrop-filter:blur(8px);padding:0}
+.modal.open{display:block}
+.dlg{position:relative;width:100%;height:100%;max-width:1120px;margin:0 auto;background:var(--panel);border-inline:1px solid var(--line);overflow-y:auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start}
+@media (min-width:860px){.modal{padding:3vh 16px}.dlg{height:94vh;border:1px solid var(--ac);border-radius:8px;box-shadow:0 0 60px var(--acA);overflow:hidden;grid-template-columns:minmax(300px,44%) 1fr;grid-template-rows:1fr}}
+.vbox{position:relative;height:min(46vh,380px);background:radial-gradient(circle at 50% 58%,var(--acA),transparent 66%),#0a0615;border-bottom:1px solid var(--line)}
+@media (min-width:860px){.vbox{height:auto;border-bottom:0;border-inline-end:1px solid var(--line)}}
+.vbox canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.vbox canvas:active{cursor:grabbing}
+.vtools{position:absolute;bottom:12px;inset-inline:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:3}
+.vtools button{background:rgba(10,6,21,.8);border:1px solid var(--ac);color:var(--ink);padding:7px 12px;border-radius:4px;cursor:pointer;font-size:13px}
+.vnote{font-size:11px;color:var(--mute);letter-spacing:.06em}
+.mx{position:fixed;top:10px;inset-inline-end:10px;z-index:6;width:40px;height:40px;border-radius:50%;background:#0a0a0a;border:1px solid var(--hot);color:var(--hot);font-size:20px;cursor:pointer;box-shadow:0 0 14px rgba(255,45,111,.5)}
+.info{padding:22px 18px 32px;display:flex;flex-direction:column;gap:18px;overflow-y:auto;min-width:0}
+.info h2{margin:0;font-size:clamp(26px,5.5vw,40px);line-height:1.1;overflow-wrap:anywhere;padding-inline-end:48px}
+.info .alt{color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
+.pill{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px;border:1px solid var(--ac);color:var(--ac)}
+.meter{border:1px solid var(--line);background:rgba(10,6,21,.7);padding:14px;border-radius:6px}
+.meter .top2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.meter .top2 b{font-size:30px;line-height:1;color:var(--dc);text-shadow:0 0 16px var(--dc);font-variant-numeric:tabular-nums;direction:ltr}
+.meter .top2 span{font-weight:700;letter-spacing:.1em;color:var(--dc);text-transform:uppercase;font-size:13px}
+.meter .seg i{height:12px}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.minis div{font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.minis .seg i{height:6px}
+.ps{border-inline-start:3px solid var(--ac);padding-inline-start:14px}
+.ps h3{margin:0 0 4px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.ps p{margin:0;overflow-wrap:anywhere}
+.ps.em{border-color:var(--hot);background:linear-gradient(90deg,rgba(255,45,111,.1),transparent);padding-block:10px}
+.ps.em h3{color:var(--hot)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.nav button{background:transparent;border:1px solid var(--line);padding:9px 14px;border-radius:4px;cursor:pointer;color:var(--ink)}
+.nav button:hover{border-color:var(--ac);color:var(--ac)}
+
+@media (min-width:860px){.mx{position:absolute}}
+[hidden]{display:none!important}
+.vfail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute);margin:0}
+.chip small{opacity:.7;margin-inline-start:4px}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="logo"><i></i><span>temptation<b>420</b></span></div>
+ <div class="lang" role="group" aria-label="Language"><button data-l="fa" aria-pressed="true">FA</button><button data-l="en" aria-pressed="false">EN</button></div>
+</div></header>
+<div class="tape"></div>
+
+<main>
+<section class="wrap hero">
+ <div>
+  <h1 class="glitch" data-t="TEMPTATION&#10;420">TEMPTATION<br><em>420</em></h1>
+  <p class="sub" data-i="sub"></p>
+  <p class="lead" data-i="lead"></p>
+  <ul class="stats">
+   <li><strong id="nsub">0</strong><span data-i="s1"></span></li>
+   <li><strong id="ncat">0</strong><span data-i="s2"></span></li>
+   <li><strong id="nhi">0</strong><span data-i="s3"></span></li>
+  </ul>
+ </div>
+ <div class="heroCanvasBox" id="hbox"><canvas id="hcanvas" aria-label="Rotating 3D substances"></canvas><span class="hint" data-i="hint"></span></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tickIn"></div></div>
+
+<div class="ctrl" id="browse"><div class="wrap">
+ <div class="row">
+  <div class="search"><input id="q" type="search" autocomplete="off"></div>
+  <select id="sort" aria-label="Sort"><option value="sc"></option><option value="sh"></option><option value="sl"></option><option value="sa"></option></select>
+  <span class="count" id="count"></span>
+ </div>
+ <div class="chips" id="chips"></div>
+</div></div>
+
+<section class="wrap"><div class="grid" id="grid"></div></section>
+
+<section class="sec2"><div class="wrap">
+ <h2 data-i="legH"></h2>
+ <p data-i="legP"></p>
+ <div class="scale" id="scale"></div>
+</div></section>
+
+<section class="sec2"><div class="wrap">
+ <h2 data-i="helpH"></h2>
+ <p data-i="helpP"></p>
+ <div class="help">
+  <div class="box alert"><h3 data-i="emH"></h3><p><span data-i="emP"></span> <span class="big">115</span></p><p data-i="emP2"></p></div>
+  <div class="box"><h3 data-i="deepH"></h3><p data-i="deepP"></p><a class="cta" id="helpLink" href="#" target="_blank" rel="noopener" data-i="deepB"></a></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="tape" style="margin-bottom:16px"></div>
+ <p data-i="f1"></p><p data-i="f2"></p>
+ <p dir="ltr">temptation420</p>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+ <div class="dlg" id="dlg">
+  <button class="mx" id="mclose" type="button">&#10005;</button>
+  <div class="vbox">
+   <canvas id="mcanvas" aria-label="3D model"></canvas>
+   <p class="vfail" id="vfail" hidden></p>
+   <div class="vtools"><button id="vmode" type="button"></button><span class="vnote" id="vnote"></span></div>
+  </div>
+  <div class="info" id="info"></div>
+ </div>
+</div>
+
+<noscript><p style="padding:24px;color:#ffe600">JavaScript is required for temptation420.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* Categories: color, shared bilingual texts. Index 0 = English, 1 = Persian */
+var CATS = {
+stim:{n:["Stimulants","محرک‌ها"],c:"#ff2d6f",
+ b:["Speed up the brain and body. Short bursts of energy and euphoria are paid for with a hard crash and heavy strain on the heart.","مغز و بدن رو تحریک می‌کنن. انرژی و سرخوشی کوتاه‌مدت رو با سقوط شدید و فشار سنگین روی قلب پس می‌دی."],
+ lt:["Repeated use strains the heart and blood vessels, wrecks sleep and appetite, and can leave lasting anxiety, paranoia, depression and dependence.","مصرف مکرر به قلب و عروق فشار میاره، خواب و اشتها رو خراب می‌کنه و می‌تونه اضطراب، پارانویا، افسردگی و وابستگی پایدار بسازه."],
+ od:["Warning signs: chest pain, very high body temperature, seizures, extreme agitation or hallucinations. This is an emergency: call emergency services at once.","علائم خطر: درد قفسه سینه، تب و گرمای شدید بدن، تشنج، بی‌قراری شدید یا توهم. اورژانسیه: فوراً به اورژانس زنگ بزن."],
+ wd:["Usually no dangerous physical withdrawal, but the crash brings exhaustion, deep low mood and strong cravings.","معمولاً ترک فیزیکی خطرناکی نداره، ولی بعدش خستگی شدید، افسردگی عمیق و ولع قوی میاد."]},
+opioid:{n:["Opioids","اپیوئیدها"],c:"#ff5a1f",
+ b:["Dull pain and flood the brain with warmth and calm. The deadliest category, because they slow and stop breathing.","درد رو خاموش می‌کنن و گرما و آرامش به مغز می‌ریزن. کشنده‌ترین گروهن چون تنفس رو کند و متوقف می‌کنن."],
+ lt:["Fast tolerance and dependence, constipation, hormone disruption, infections and vein damage from injecting, and a relapse risk that lasts for years.","تحمل و وابستگی سریع، یبوست، اختلال هورمونی، عفونت و آسیب رگ در تزریق، و خطر عود که سال‌ها می‌مونه."],
+ od:["Warning signs: slow or stopped breathing, blue lips, tiny pupils, cannot be woken. Call emergency services at once. Naloxone reverses an opioid overdose where it is available.","علائم خطر: تنفس کند یا متوقف، کبودی لب، مردمک‌های ریز، بیدار نشدن. فوراً اورژانس. نالوکسان (Naloxone) اگه در دسترس باشه اثر اوردوز اپیوئیدی رو برمی‌گردونه."],
+ wd:["Severe flu-like illness, cramps, sweating, insomnia and intense cravings. Rarely fatal alone but brutal; medical support makes it safer.","بیماری شدید شبیه آنفولانزا، گرفتگی عضله، تعریق، بی‌خوابی و ولع شدید. معمولاً به‌تنهایی کشنده نیست ولی طاقت‌فرساست؛ کمک پزشکی ترک رو امن‌تر می‌کنه."]},
+sed:{n:["Sedatives & Depressants","آرام‌بخش‌ها و آرام‌ساز‌ها"],c:"#2d8bff",
+ b:["Slow the nervous system: calm, drowsy, loose and forgetful. Deadly when mixed with alcohol or opioids.","سیستم عصبی رو کند می‌کنن: آرام، خواب‌آلود، شل و فراموشکار. همراه الکل یا اپیوئید کشنده‌ان."],
+ lt:["Memory and thinking problems, tolerance, dependence, rebound anxiety and insomnia, and falls or accidents.","مشکل حافظه و تفکر، تحمل، وابستگی، اضطراب و بی‌خوابی برگشتی، و زمین‌خوردن و حادثه."],
+ od:["Warning signs: extreme drowsiness, slurred speech, shallow breathing, unconsciousness. Mixing with alcohol or opioids is a leading cause of death. Call emergency services.","علائم خطر: خواب‌آلودگی شدید، به‌هم‌ریختگی گفتار، تنفس سطحی، بیهوشی. ترکیب با الکل یا اپیوئید از علل اصلی مرگه. با اورژانس تماس بگیر."],
+ wd:["Stopping suddenly after regular use can cause seizures, severe anxiety and confusion, and can be life-threatening. Never stop alone: see a doctor.","قطع ناگهانی بعد از مصرف منظم می‌تونه تشنج، اضطراب شدید و گیجی بیاره و جان‌خطره. تنها قطع نکن؛ به پزشک مراجعه کن."]},
+psy:{n:["Psychedelics","توهم‌زاها"],c:"#b44dff",
+ b:["Bend perception, time and the sense of self. The danger is mostly psychological and depends on mindset and setting.","ادراک، زمان و حس «خود» رو تغییر می‌دن. خطر اصلی بیشتر روانیه و به حال ذهنی و محیط بستگی داره."],
+ lt:["Most have low physical toxicity and low addiction risk, but can trigger lasting anxiety, flashbacks (HPPD) or psychosis in vulnerable people.","بیشترشون سمیت فیزیکی و خطر اعتیاد کمی دارن، ولی در افراد آسیب‌پذیر می‌تونن اضطراب ماندگار، فلش‌بک (HPPD) یا روان‌پریشی راه بندازن."],
+ od:["Warning signs: terror or panic that will not settle, dangerous behavior, seizures, very high temperature. Do not leave the person alone; call emergency services if severe.","علائم خطر: وحشت یا پانیکی که آروم نمی‌شه، رفتار خطرناک، تشنج، تب شدید. فرد رو تنها نذار و اگه شدید بود به اورژانس زنگ بزن."],
+ wd:["No classic physical withdrawal, but a harsh comedown with low mood or anxiety can follow.","ترک فیزیکی کلاسیک نداره، ولی ممکنه بعدش افت حال، افسردگی یا اضطراب بیاد."]},
+diss:{n:["Dissociatives","تجزیه‌ای‌ها"],c:"#19e3ff",
+ b:["Detach the mind from the body and the surroundings: numbness, floating, out-of-body states.","ذهن رو از بدن و محیط جدا می‌کنن: بی‌حسی، شناوری و حالت خروج از بدن."],
+ lt:["Memory and thinking problems, bladder and urinary damage with some, dependence, and long-lasting detachment or anxiety.","مشکل حافظه و تفکر، آسیب مثانه و مجاری ادراری در برخی، وابستگی، و بی‌حسی ذهنی یا اضطراب طولانی."],
+ od:["Warning signs: total loss of control, violent or bizarre behavior, vomiting while unresponsive, seizures. Choking and accidents are the biggest risks. Call emergency services.","علائم خطر: از دست دادن کامل کنترل، رفتار خشن یا عجیب، استفراغ در حالت بی‌پاسخی، تشنج. خفگی و حادثه بزرگ‌ترین خطره. با اورژانس تماس بگیر."],
+ wd:["Cravings, low mood and anxiety are common after heavy use.","ولع، افت خلق و اضطراب بعد از مصرف سنگین شایعه."]},
+del:{n:["Deliriants","دلیریانت‌ها"],c:"#ff8ad8",
+ b:["Cause real-feeling hallucinations and confusion rather than a pleasant high. People often remember little afterwards.","توهم‌های کاملاً واقعی و گیجی می‌سازن، نه یک نشئگی خوشایند. معمولاً فرد بعدش چیز زیادی یادش نمیاد."],
+ lt:["Memory damage, repeated delirium, strain on the heart, and a risk of accidents or poisoning that can be fatal.","آسیب حافظه، دلیریوم مکرر، فشار به قلب، و خطر حادثه یا مسمومیت که می‌تونه کشنده باشه."],
+ od:["Warning signs: racing heart, hot dry skin, wide pupils, severe confusion, seizures. This is a medical emergency: call emergency services.","علائم خطر: تپش قلب، پوست داغ و خشک، مردمک‌های گشاد، گیجی شدید، تشنج. اورژانس پزشکیه: با اورژانس تماس بگیر."],
+ wd:["No standard physical withdrawal. Confusion and poor memory can linger for days.","ترک فیزیکی استاندارد نداره. گیجی و ضعف حافظه ممکنه چند روز بمونه."]},
+cann:{n:["Cannabis & THC","کانابیس و THC"],c:"#39ff6a",
+ b:["THC changes mood, perception and memory. Concentrates and cartridges are far stronger than plant cannabis.","THC خلق، ادراک و حافظه رو تغییر می‌ده. عصاره‌ها و کارتریج‌ها خیلی قوی‌تر از گیاه خام‌ان."],
+ lt:["Dependence (cannabis use disorder), memory and attention problems, lung irritation if smoked, repeated severe vomiting for some, and a higher psychosis risk with strong products, especially in teens.","وابستگی (اختلال مصرف کانابیس)، مشکل حافظه و تمرکز، تحریک ریه در دود کردن، استفراغ شدید مکرر در برخی، و خطر بیشتر روان‌پریشی با محصولات قوی، به‌خصوص در نوجوانان."],
+ od:["Rarely fatal alone, but too much brings panic, vomiting, racing heart, paranoia or psychosis. The real risk is injury and accidents. Seek medical help if severe.","به‌تنهایی به‌ندرت کشنده است، ولی زیادی‌اش پانیک، استفراغ، تپش قلب، پارانویا یا روان‌پریشی میاره. خطر اصلی آسیب و حادثه‌ست. اگه شدید بود کمک پزشکی بگیر."],
+ wd:["Irritability, poor sleep, low appetite and cravings for one to two weeks after heavy use.","تحریک‌پذیری، بدخوابی، کم‌اشتهایی و ولع تا یکی دو هفته بعد از مصرف سنگین."]},
+alc:{n:["Alcohol","الکل"],c:"#ffb800",
+ b:["A depressant that looks like a stimulant at first. The damage depends on the total amount of pure alcohol, not the style of drink.","یک آرام‌ساز که اولش شبیه محرک حس می‌شه. آسیب به مقدار کل الکل خالص بستگی داره، نه نوع نوشیدنی."],
+ lt:["Liver disease, several cancers, heart and brain damage, dependence, depression, and injury from accidents or violence.","بیماری کبد، چند نوع سرطان، آسیب قلب و مغز، وابستگی، افسردگی، و آسیب ناشی از تصادف و خشونت."],
+ od:["Warning signs: confusion, repeated vomiting, slow or irregular breathing, cold bluish skin, cannot be woken. Lay the person on their side and call emergency services.","علائم خطر: گیجی، استفراغ مکرر، تنفس کند یا نامنظم، پوست سرد و مایل به آبی، بیدار نشدن. فرد رو به پهلو بخوابون و با اورژانس تماس بگیر."],
+ wd:["Heavy daily drinkers can get tremors, seizures and delirium tremens when they stop. It can kill: medical supervision is essential.","نوشندگان سنگین روزانه موقع قطع می‌تونن لرزش، تشنج و دلیریوم ترمنس بگیرن. می‌تونه بکشه؛ نظارت پزشکی ضروریه."]},
+nic:{n:["Nicotine & Tobacco","نیکوتین و تنباکو"],c:"#d4ff3f",
+ b:["Nicotine is a fast, strongly addictive stimulant. The big killer is tobacco smoke, not nicotine alone.","نیکوتین یک محرک سریع و به‌شدت اعتیادآوره. قاتل اصلی دود تنباکوست، نه خود نیکوتین."],
+ lt:["Strong addiction, heart disease, stroke, lung disease and many cancers from smoked tobacco.","اعتیاد قوی، بیماری قلبی، سکته، بیماری ریه و سرطان‌های زیاد از دود تنباکو."],
+ od:["Nicotine poisoning, often from swallowed liquid or pouches, especially in children: vomiting, sweating, fast heartbeat, shaking. Call emergency services.","مسمومیت نیکوتین، معمولاً از بلعیدن مایع یا پوچ، مخصوصاً در کودکان: استفراغ، تعریق، تپش قلب، لرزش. با اورژانس تماس بگیر."],
+ wd:["Irritability, anxiety, poor focus and strong cravings for a few weeks.","تحریک‌پذیری، اضطراب، تمرکز ضعیف و ولع قوی تا چند هفته."]},
+inh:{n:["Inhalants","استنشاقی‌ها"],c:"#12e0b0",
+ b:["Brief, intense highs from fumes. They starve the brain of oxygen and can stop the heart.","نشئگی کوتاه و شدید از بخارات. مغز رو از اکسیژن محروم می‌کنن و می‌تونن قلب رو متوقف کنن."],
+ lt:["Brain and nerve damage, heart rhythm problems, organ damage, and sudden death even on a first try.","آسیب مغز و اعصاب، اختلال ریتم قلب، آسیب اندام‌ها، و مرگ ناگهانی حتی در بار اول."],
+ od:["Warning signs: collapse, blue skin, seizures, irregular heartbeat. Move the person to fresh air and call emergency services.","علائم خطر: افتادن، کبودی پوست، تشنج، ضربان نامنظم. فرد رو به هوای آزاد ببر و با اورژانس تماس بگیر."],
+ wd:["Usually no standard physical withdrawal, but cravings, mood swings and tremor can follow heavy use.","معمولاً ترک فیزیکی استاندارد نداره، ولی بعد از مصرف سنگین ولع، نوسان خلق و لرزش ممکنه بیاد."]},
+other:{n:["Other & Medicines","سایر و دارویی"],c:"#ffe600",
+ b:["Medicines, hormones and herbs that people misuse or mix, plus a few items that are not drugs of abuse at all.","داروها، هورمون‌ها و گیاهانی که سوءمصرف یا ترکیب می‌شن، و چند مورد که اصلاً ماده‌ی اعتیادی نیستن."],
+ lt:["Risks depend on the product: hormone imbalance, heart and liver strain, dangerous interactions.","خطرها به محصول بستگی داره: اختلال هورمونی، فشار به قلب و کبد، تداخل‌های خطرناک."],
+ od:["If someone feels very unwell after taking pills or products, call emergency services and say exactly what was taken.","اگه کسی بعد از مصرف قرص یا محصول حالش خیلی بد شد، با اورژانس تماس بگیر و دقیقاً بگو چی مصرف کرده."],
+ wd:["Varies. For prescribed medicines, stop only on medical advice.","متفاوته. برای داروهای تجویزی فقط با نظر پزشک قطع کن."]},
+safe:{n:["Recovery","بهبودی"],c:"#00ffc8",
+ b:["No substance at all. The brain and body repair themselves.","هیچ ماده‌ای نیست. مغز و بدن خودشون رو ترمیم می‌کنن."],
+ lt:["Better sleep, steadier mood, clearer thinking, healthier organs, and time and money back.","خواب بهتر، خلق پایدارتر، فکر روشن‌تر، اندام‌های سالم‌تر، و پس گرفتن وقت و پول."],
+ od:["Nothing to overdose on. If cravings feel unbearable, talk to someone you trust or a doctor today.","چیزی برای اوردوز نیست. اگه ولع غیرقابل تحمل شد، همین امروز با یک آدم مورد اعتماد یا پزشک حرف بزن."],
+ wd:["The early weeks can be uncomfortable. Support from people and doctors is what makes it last.","هفته‌های اول ممکنه سخت باشه. حمایت آدم‌ها و پزشک باعث می‌شه ادامه پیدا کنه."]}
+};
+
+/* [id, name, fa name, cat, 3D form, danger 0-10, addiction 0-5, overdose 0-5, high EN, high FA, harm EN, harm FA] */
+var D = [
+/* ---------- STIMULANTS ---------- */
+["mdma","MDMA","ام‌دی‌ام‌ای (اکستازی)","stim","pill",7,2,3,
+"Euphoria, warmth, deep emotional closeness, heightened touch and music, lots of energy.",
+"سرخوشی، گرما، حس نزدیکی عاطفی عمیق، حساس شدن لمس و موسیقی، انرژی زیاد.",
+"Overheating, dehydration or dangerous water overload, jaw clenching, days of low mood afterwards, possible lasting serotonin damage. Pills sold as MDMA are often something else.",
+"گرمازدگی، کم‌آبی یا مسمومیت آبی، فشردن فک، چند روز افسردگی بعدش، آسیب احتمالی ماندگار به سروتونین. قرص‌هایی که به‌عنوان MDMA فروخته می‌شن اغلب چیز دیگه‌ای ان."],
+["cocaine","Cocaine","کوکائین","stim","crystal",8,4,4,
+"A short, intense rush of confidence, energy and euphoria that fades within an hour and pushes you to want more.",
+"موج کوتاه و شدید اعتمادبه‌نفس، انرژی و سرخوشی که ظرف حدود یک ساعت محو می‌شه و آدم رو به تکرار وسوسه می‌کنه.",
+"Heart attack, stroke, burned-out nose lining, paranoia, strong psychological addiction. Street powder is often cut with other dangerous substances.",
+"حمله قلبی، سکته، تخریب مخاط بینی، پارانویا، اعتیاد روانی قوی. پودر خیابانی اغلب با مواد خطرناک دیگه مخلوط شده."],
+["crack","Crack Cocaine","کراک کوکائین","stim","crystal",9,5,4,
+"A fast, ferocious rush lasting minutes, followed by a brutal crash and immediate craving.",
+"موج بسیار سریع و وحشی که چند دقیقه طول می‌کشه و بعدش سقوط بی‌رحمانه و ولع فوری میاد.",
+"One of the most addictive drugs known. Lung damage, heart strain, violent paranoia, rapid collapse of work, health and relationships.",
+"از اعتیادآورترین مواد شناخته‌شده. آسیب ریه، فشار به قلب، پارانویای خشن، و فروپاشی سریع کار، سلامت و روابط."],
+["cocaethylene","Cocaethylene (Cocaine + Alcohol)","کوکائتیلن (کوکائین + الکل)","stim","mol",9,4,4,
+"Made in the liver when cocaine and alcohol are mixed: a longer, stronger euphoria than either alone.",
+"وقتی کوکائین و الکل ترکیب می‌شن در کبد ساخته می‌شه: سرخوشی طولانی‌تر و قوی‌تر از هر کدوم به‌تنهایی.",
+"More toxic to the heart and liver than either drug alone, with a clearly higher risk of sudden death.",
+"سمیت بیشتری برای قلب و کبد نسبت به هر کدوم به‌تنهایی داره و خطر مرگ ناگهانی به‌وضوح بالاتره."],
+["meth","Methamphetamine","مت‌آمفتامین (شیشه)","stim","crystal",9,5,4,
+"Many hours of intense energy, euphoria, obsessive focus, no hunger and no sleep.",
+"چندین ساعت انرژی شدید، سرخوشی، تمرکز وسواسی، بی‌اشتهایی و بی‌خوابی.",
+"Severe addiction, rotted teeth, skin sores, psychosis, brain and heart damage, violence and days without sleep.",
+"اعتیاد شدید، پوسیدگی دندان، زخم پوستی، روان‌پریشی، آسیب مغز و قلب، خشونت و روزها بی‌خوابی."],
+["amphetamine","Amphetamine","آمفتامین","stim","pill",7,4,3,
+"Alert, talkative, energetic and confident, with appetite switched off.",
+"هوشیار، پرحرف، پرانرژی و با اعتمادبه‌نفس، همراه با از بین رفتن اشتها.",
+"Insomnia, heart strain, anxiety, and psychosis with heavy use or long sleepless runs; dependence builds quickly.",
+"بی‌خوابی، فشار به قلب، اضطراب، و روان‌پریشی در مصرف سنگین یا بی‌خوابی طولانی؛ وابستگی سریع شکل می‌گیره."],
+["adderall","Adderall","آدرال","stim","caps",6,3,3,
+"As prescribed it sharpens focus. Misused it gives jittery energy, euphoria and a wired, driven feeling.",
+"با تجویز، تمرکز رو بالا می‌بره. با سوءمصرف انرژی لرزان، سرخوشی و حس تحریک‌شدگی می‌ده.",
+"Addiction, high blood pressure, heart rhythm problems, anxiety and sleeplessness. Taking pills without a prescription hides a real risk.",
+"اعتیاد، فشار خون بالا، مشکل ریتم قلب، اضطراب و بی‌خوابی. مصرف بدون تجویز یک خطر واقعی رو پنهان می‌کنه."],
+["vyvanse","Vyvanse","ویوانس","stim","caps",5,3,2,
+"A smoother, longer focus and energy lift than plain amphetamine, with less of a sudden rush.",
+"افزایش تمرکز و انرژی نرم‌تر و طولانی‌تر از آمفتامین ساده، با موج ناگهانی کمتر.",
+"Appetite loss, sleep problems, raised heart rate, anxiety and dependence when misused. It is still an amphetamine.",
+"کم‌اشتهایی، مشکل خواب، افزایش ضربان قلب، اضطراب و وابستگی در سوءمصرف. همچنان یک آمفتامینه."],
+["ritalin","Ritalin","ریتالین","stim","pill",6,3,2,
+"Focus and energy when prescribed. Crushing and snorting it gives a sharper, more euphoric rush.",
+"در مصرف تجویزی تمرکز و انرژی. له کردن و بو کشیدنش موج تندتر و سرخوشانه‌تری می‌ده.",
+"Dependence, anxiety, appetite loss, heart effects. Snorting or injecting damages the nose and veins.",
+"وابستگی، اضطراب، کم‌اشتهایی، اثر روی قلب. بو کشیدن یا تزریق به بینی و رگ‌ها آسیب می‌زنه."],
+["mephedrone","Mephedrone","مفدرون (میاو)","stim","crystal",8,4,3,
+"Euphoria, talkativeness and empathy like a mix of MDMA and cocaine, but short, so the urge to repeat is strong.",
+"سرخوشی، پرحرفی و حس همدلی شبیه ترکیب MDMA و کوکائین، ولی کوتاه؛ پس وسوسه تکرار قویه.",
+"Racing heart, overheating, paranoia, compulsive repeating, nasal pain and a rough comedown.",
+"تپش قلب، گرمازدگی، پارانویا، تکرار وسواسی، درد بینی و افت حال سنگین."],
+["mdpv","MDPV","ام‌دی‌پی‌وی","stim","mol",9,5,4,
+"Extremely strong, long stimulation with agitation and an overwhelming urge to keep going.",
+"تحریک بسیار قوی و طولانی همراه با بی‌قراری و میل شدید به ادامه.",
+"Severe paranoia, psychosis, violent agitation, kidney and heart damage. Notorious for terrifying episodes.",
+"پارانویای شدید، روان‌پریشی، بی‌قراری خشن، آسیب کلیه و قلب. به دلیل حمله‌های وحشتناک بدنامه."],
+["cathinones","Synthetic Cathinones (Bath Salts)","کاتینون‌های سنتتیک (نمک حمام)","stim","crystal",9,4,4,
+"Intense stimulation, euphoria and agitation. What is actually in the packet is a gamble.",
+"تحریک شدید، سرخوشی و بی‌قراری. اینکه واقعاً داخل بسته چیه یک قماره.",
+"Psychosis, extreme overheating, seizures, kidney failure, and deaths. Contents change from batch to batch.",
+"روان‌پریشی، گرمازدگی شدید، تشنج، نارسایی کلیه و مرگ. محتوا از هر بچ به بچ دیگه فرق می‌کنه."],
+["flakka","Flakka (alpha-PVP)","فلاکا","stim","crystal",10,5,5,
+"Extreme stimulation that can tip quickly into agitation, delusions and rage.",
+"تحریک بسیار شدید که سریع به بی‌قراری، هذیان و خشم تبدیل می‌شه.",
+"Excited delirium, extreme body temperature, organ failure, violence or self-injury. A very small mistake can be fatal.",
+"دلیریوم هیجانی، دمای بدن بسیار بالا، نارسایی اندام‌ها، خشونت یا آسیب به خود. یک اشتباه کوچک می‌تونه کشنده باشه."],
+["caffeine","Caffeine","کافئین","stim","mol",2,2,1,
+"Alertness, less tiredness, a mild lift in mood.",
+"هوشیاری، کمتر شدن خستگی، کمی بهتر شدن خلق.",
+"Insomnia, anxiety, racing heart and dependence with withdrawal headaches. Very large amounts, especially pure powder, can be toxic.",
+"بی‌خوابی، اضطراب، تپش قلب و وابستگی با سردرد ترک. مقدار خیلی زیاد، به‌خصوص پودر خالص، می‌تونه سمی باشه."],
+["energy","Energy Drink","نوشابه انرژی‌زا","stim","can",3,2,1,
+"Jittery alertness from caffeine, sugar and added stimulants.",
+"هوشیاری لرزان از کافئین، شکر و محرک‌های اضافه.",
+"Palpitations, sleep loss, anxiety, and a real danger when mixed with alcohol because it hides how drunk you are.",
+"تپش قلب، کم‌خوابی، اضطراب، و خطر واقعی در ترکیب با الکل چون میزان مستی رو پنهان می‌کنه."],
+["coffee","Coffee","قهوه","stim","cup",2,2,1,
+"Alertness and focus within minutes, a warm mild lift.",
+"هوشیاری و تمرکز ظرف چند دقیقه، یک حال خوب ملایم.",
+"Insomnia, reflux, anxiety and jitters. Stopping after daily use brings headaches and fatigue.",
+"بی‌خوابی، ریفلاکس، اضطراب و لرزش. قطع بعد از مصرف روزانه سردرد و خستگی میاره."],
+["modafinil","Modafinil","مودافینیل","stim","pill",3,2,1,
+"Long wakefulness and focus with little euphoria.",
+"بیداری طولانی و تمرکز با سرخوشی کم.",
+"Insomnia, headache, anxiety, rare serious skin reactions, and psychological reliance on staying up.",
+"بی‌خوابی، سردرد، اضطراب، واکنش‌های پوستی جدی ولی نادر، و وابستگی روانی به بیدار ماندن."],
+["propylhexedrine","Propylhexedrine","پروپیل‌هگزدرین (استنشاقی بینی)","stim","tube",8,3,3,
+"Stimulation from misusing nasal decongestant inhalers.",
+"تحریک ناشی از سوءمصرف استنشاقی‌های ضدگرفتگی بینی.",
+"Heart damage, lung blood-pressure problems, psychosis. Extracting and injecting it can destroy veins and be fatal.",
+"آسیب قلب، مشکل فشار خون ریوی، روان‌پریشی. استخراج و تزریقش رگ‌ها رو نابود می‌کنه و می‌تونه کشنده باشه."],
+["pseudoephedrine","Pseudoephedrine","سودوافدرین","stim","pill",3,1,2,
+"A mild buzz and jitters when taken in large amounts, as a cold-medicine misuse.",
+"یک سرخوشی و لرزش ملایم وقتی در مقدار زیاد مصرف بشه، به‌عنوان سوءمصرف داروی سرماخوردگی.",
+"High blood pressure, palpitations, anxiety and insomnia. Dangerous for people with heart conditions.",
+"فشار خون بالا، تپش قلب، اضطراب و بی‌خوابی. برای افراد دارای بیماری قلبی خطرناکه."],
+
+/* ---------- OPIOIDS ---------- */
+["heroin","Heroin","هروئین","opioid","crystal",10,5,5,
+"A warm rush of euphoria followed by a heavy, dreamy drowsiness called the nod.",
+"موج گرم سرخوشی و بعدش خواب‌آلودگی سنگین و رویایی که بهش «نئشگی» می‌گن.",
+"Extremely addictive, deadly breathing suppression, collapsed veins, infections like HIV and hepatitis, and a life built around the next dose.",
+"به‌شدت اعتیادآور، توقف کشنده تنفس، از بین رفتن رگ‌ها، عفونت‌هایی مثل HIV و هپاتیت، و زندگی‌ای که دور مصرف بعدی می‌چرخه."],
+["fentanyl","Fentanyl","فنتانیل","opioid","pill",10,5,5,
+"Very fast, very strong euphoria and sedation. Potency is many times that of heroin.",
+"سرخوشی و آرام‌بخشی بسیار سریع و بسیار قوی. قدرتش چندین برابر هروئینه.",
+"A tiny error is fatal. It is hidden inside fake pills and other drugs, and is behind a huge share of overdose deaths.",
+"یک اشتباه ریز کشنده‌ست. داخل قرص‌های تقلبی و مواد دیگه پنهان می‌شه و پشت بخش بزرگی از مرگ‌های اوردوزه."],
+["synopioids","Synthetic Opioids","اپیوئیدهای سنتتیک","opioid","mol",10,5,5,
+"Strong sedation and euphoria, but with unpredictable strength from one batch to the next.",
+"آرام‌بخشی و سرخوشی قوی، ولی با قدرت غیرقابل پیش‌بینی از بچی به بچ دیگه.",
+"Extremely high overdose risk, some far stronger than fentanyl, and standard doses of the antidote may not be enough.",
+"خطر اوردوز فوق‌العاده بالا، بعضی بسیار قوی‌تر از فنتانیل، و مقدار معمول پادزهر ممکنه کافی نباشه."],
+["morphine","Morphine","مورفین","opioid","bottle",9,5,4,
+"Deep pain relief, warm euphoria and drowsy calm.",
+"تسکین عمیق درد، سرخوشی گرم و آرامش خواب‌آلود.",
+"Strong dependence, respiratory depression, nausea, constipation and fast tolerance.",
+"وابستگی قوی، کند شدن تنفس، تهوع، یبوست و تحمل سریع."],
+["oxycodone","Oxycodone","اکسی‌کدون","opioid","pill",9,5,4,
+"Warm, floating pain relief and euphoria. Crushed or snorted pills hit much harder and more dangerously.",
+"تسکین گرم و شناور درد و سرخوشی. قرص له‌شده یا بو‌شده خیلی شدیدتر و خطرناک‌تر اثر می‌ذاره.",
+"Rapid dependence, overdose, and a common first step toward heroin or fentanyl. A large part of the opioid epidemic started here.",
+"وابستگی سریع، اوردوز، و پله‌ای رایج به سمت هروئین یا فنتانیل. بخش بزرگی از اپیدمی اپیوئید از همین‌جا شروع شد."],
+["percs","Percs (Percocet)","پرکوست","opioid","pill",9,5,4,
+"Oxycodone-based pain relief with warm euphoria and sleepiness.",
+"تسکین درد بر پایه اکسی‌کدون با سرخوشی گرم و خواب‌آلودگی.",
+"Same overdose and dependence risk as oxycodone, plus liver damage from the acetaminophen inside. Fake pressed pills often contain fentanyl.",
+"همون خطر اوردوز و وابستگی اکسی‌کدون، به‌علاوه آسیب کبد از استامینوفن داخلش. قرص‌های تقلبی پرس‌شده اغلب فنتانیل دارن."],
+["hydrocodone","Hydrocodone","هیدروکدون","opioid","pill",8,4,4,
+"Pain relief, relaxation and mild euphoria.",
+"تسکین درد، آرامش و سرخوشی ملایم.",
+"Dependence, slowed breathing, and liver damage when combined with acetaminophen. Dangerous with alcohol or sedatives.",
+"وابستگی، کند شدن تنفس، و آسیب کبد در ترکیب با استامینوفن. با الکل یا آرام‌بخش‌ها خطرناکه."],
+["opium","Opium","تریاک","opioid","poppy",8,5,4,
+"A slow, dreamy warmth and detachment, with heavy sleepiness and numb calm.",
+"گرمای کند و رویایی و فاصله گرفتن از دنیا، با خواب‌آلودگی سنگین و آرامش بی‌حس.",
+"Strong dependence, constipation, weight loss, respiratory risk, and cancer risk with smoking. Its long, slow hold on daily life is the trap.",
+"وابستگی قوی، یبوست، کاهش وزن، خطر تنفسی، و خطر سرطان در دود کردن. گیر افتادن آهسته و طولانی در زندگی روزمره، تله‌ی اصلیشه."],
+["codeine","Codeine","کدئین","opioid","bottle",6,3,3,
+"Mild to moderate relaxation, warmth and drowsiness.",
+"آرامش، گرما و خواب‌آلودگی ملایم تا متوسط.",
+"Dependence, constipation, nausea. Some people turn it into morphine quickly in the body and are at much higher risk.",
+"وابستگی، یبوست، تهوع. بدن بعضی افراد خیلی سریع اون رو به مورفین تبدیل می‌کنه و خطرشون خیلی بالاتره."],
+["tramadol","Tramadol","ترامادول","opioid","caps",7,3,3,
+"Mild opioid relaxation with some stimulant-like effects. It also acts on serotonin.",
+"آرامش اپیوئیدی ملایم با کمی اثر شبه محرک. روی سروتونین هم اثر می‌ذاره.",
+"Seizures even at moderate use, serotonin syndrome with some medicines, dependence and a rough withdrawal.",
+"تشنج حتی در مصرف متوسط، سندرم سروتونین با بعضی داروها، وابستگی و ترک دشوار."],
+["methadone","Methadone","متادون","opioid","bottle",7,4,4,
+"Steady, long-lasting opioid effect with little rush. Used medically to treat opioid addiction.",
+"اثر اپیوئیدی ثابت و طولانی بدون موج شدید. در پزشکی برای درمان اعتیاد به اپیوئید استفاده می‌شه.",
+"Heart rhythm problems, and the effect lasts so long that overdose can arrive many hours after the dose. Misuse outside treatment kills.",
+"مشکل ریتم قلب، و اثرش آنقدر طولانیه که اوردوز می‌تونه ساعت‌ها بعد از مصرف بیاد. سوءمصرف بیرون از درمان می‌کشه."],
+["buprenorphine","Buprenorphine","بوپرنورفین","opioid","pill",5,3,2,
+"A gentler, capped opioid effect. Used medically to treat opioid addiction.",
+"اثر اپیوئیدی ملایم‌تر و محدودشده. در پزشکی برای درمان اعتیاد به اپیوئید استفاده می‌شه.",
+"Lower overdose risk than most opioids, but still dependence, and much riskier when mixed with benzodiazepines or alcohol.",
+"خطر اوردوز کمتر از بیشتر اپیوئیدها، ولی همچنان وابستگی، و در ترکیب با بنزودیازپین یا الکل خیلی خطرناک‌تر."],
+["lean","Lean (Codeine Syrup)","لین (شربت کدئین)","opioid","bottle",8,4,4,
+"Slow, syrupy drowsiness, warmth and a heavy floating calm from codeine and an antihistamine together.",
+"خواب‌آلودگی کند، گرما و آرامش سنگین و شناور از کدئین و یک آنتی‌هیستامین با هم.",
+"Respiratory depression, strong dependence, dental decay from the sugar, and many celebrity deaths. The double sedation is the danger.",
+"کند شدن تنفس، وابستگی قوی، پوسیدگی دندان از شکر، و مرگ چند چهره مشهور. آرام‌بخشی دوگانه خطر اصلیه."],
+["krokodil","Krokodil (Desomorphine)","کروکودیل","opioid","mol",10,5,5,
+"A short, intense opioid high that wears off in a couple of hours, driving rapid repeat use.",
+"نشئگی اپیوئیدی کوتاه و شدید که ظرف چند ساعت تموم می‌شه و مصرف تکراری سریع رو تحریک می‌کنه.",
+"Homemade with toxic chemicals. It rots skin and flesh, causes gangrene, bone damage and amputations, and users rarely live long.",
+"با مواد شیمیایی سمی در خانه ساخته می‌شه. پوست و گوشت رو می‌پوسونه، قانقاریا، آسیب استخوان و قطع عضو می‌سازه و کاربرانش معمولاً عمر زیادی نمی‌کنن."],
+["kratom","Kratom","کراتوم","opioid","leaf",5,3,2,
+"Low amounts feel mildly stimulating; higher amounts feel opioid-like, calm and pain-numbing.",
+"مقدار کم خفیف محرکه؛ مقدار بیشتر شبیه اپیوئید، آرام و بی‌حس‌کننده درده.",
+"Dependence and a real withdrawal, nausea, liver injury in some, seizures at high use, and heavy risk when mixed with other drugs.",
+"وابستگی و ترک واقعی، تهوع، آسیب کبد در برخی، تشنج در مصرف بالا، و خطر زیاد در ترکیب با مواد دیگه."],
+["tianeptine","Tianeptine","تیانپتین","opioid","pill",8,4,4,
+"Taken far above medical amounts it acts on opioid receptors: quick euphoria, calm and energy.",
+"وقتی خیلی بالاتر از مقدار پزشکی مصرف بشه روی گیرنده‌های اپیوئید اثر می‌ذاره: سرخوشی سریع، آرامش و انرژی.",
+"Severe dependence with up-and-down cycles, a brutal opioid-like withdrawal, seizures and overdose deaths. Sold online as a harmless supplement.",
+"وابستگی شدید با چرخه‌های بالا و پایین، ترک سخت شبه‌اپیوئیدی، تشنج و مرگ ناشی از اوردوز. آنلاین به‌عنوان مکمل بی‌خطر فروخته می‌شه."],
+
+/* ---------- SEDATIVES ---------- */
+["benzos","Benzodiazepines (Benzos)","بنزودیازپین‌ها","sed","pill",7,4,3,
+"Calm, loose, relaxed and unbothered, with muted anxiety and sleepiness.",
+"آرامش، شل شدن، بی‌خیالی، کم شدن اضطراب و خواب‌آلودگی.",
+"Dependence within weeks, memory gaps, falls, and very dangerous mixing with alcohol or opioids.",
+"وابستگی ظرف چند هفته، حفره‌های حافظه، زمین‌خوردن، و ترکیب بسیار خطرناک با الکل یا اپیوئید."],
+["alprazolam","Alprazolam (Xanax)","آلپرازولام (زانکس)","sed","pill",8,5,4,
+"Fast, strong calm and numbness of worry, but it wears off quickly, which feeds repeated use.",
+"آرامش سریع و قوی و بی‌حس شدن نگرانی، ولی زود تموم می‌شه و همین مصرف تکراری رو تغذیه می‌کنه.",
+"Among the most addictive benzos, blackouts, rebound anxiety, dangerous withdrawal seizures, and fake pills that hold other drugs.",
+"از اعتیادآورترین بنزوها، بلک‌اوت، اضطراب برگشتی، تشنج خطرناک ترک، و قرص‌های تقلبی که ماده دیگه‌ای دارن."],
+["clonazepam","Clonazepam (Klonopin)","کلونازپام (کلونوپین)","sed","pill",7,4,3,
+"Long, heavy calm and drowsiness.",
+"آرامش و خواب‌آلودگی طولانی و سنگین.",
+"Dependence, slowed thinking, falls, and a long, difficult withdrawal that needs medical tapering.",
+"وابستگی، کندی تفکر، زمین‌خوردن، و ترک طولانی و سخت که نیاز به کاهش تدریجی پزشکی داره."],
+["diazepam","Diazepam (Valium)","دیازپام (والیوم)","sed","pill",7,4,3,
+"Muscle-loosening calm and heavy relaxation.",
+"آرامش شل‌کننده عضله و ریلکسیشن سنگین.",
+"Dependence, confusion, accidents, and a long-lasting hangover feeling. Dangerous with alcohol.",
+"وابستگی، گیجی، حادثه، و حس خماری طولانی. با الکل خطرناکه."],
+["lorazepam","Lorazepam (Ativan)","لورازپام (آتیوان)","sed","pill",7,4,3,
+"Calm and a quiet mind with strong sedation.",
+"آرامش و ذهن ساکت با آرام‌بخشی قوی.",
+"Dependence, memory gaps, rebound anxiety and risky withdrawal if stopped suddenly.",
+"وابستگی، حفره‌های حافظه، اضطراب برگشتی و ترک خطرناک در قطع ناگهانی."],
+["bromazolam","Bromazolam","برومازولام","sed","pill",9,5,4,
+"Benzo-like calm and blackout-level sedation. A designer drug that is not approved as a medicine.",
+"آرامش شبیه بنزو و آرام‌بخشی در حد بلک‌اوت. یک ماده‌ی دیزاینری که به‌عنوان دارو تأیید نشده.",
+"Unknown purity and strength, very fast dependence, and a rising number of deaths, especially mixed with opioids.",
+"خلوص و قدرت نامعلوم، وابستگی بسیار سریع، و افزایش مرگ‌ها، به‌خصوص در ترکیب با اپیوئیدها."],
+["ambien","Ambien (Zolpidem)","آمبین (زولپیدم)","sed","pill",6,3,3,
+"Fast sleep, or if you fight sleep, a dreamy, drunk-like state.",
+"خواب سریع، یا اگه با خواب بجنگی، حالتی رویایی و شبیه مستی.",
+"Sleepwalking, sleep-driving and sleep-eating with no memory, dependence, and next-day grogginess.",
+"خواب‌گردی، رانندگی و خوردن در خواب بدون یادآوری، وابستگی، و منگی روز بعد."],
+["zaleplon","Zaleplon","زالپلون","sed","caps",5,3,2,
+"Very short sleep-inducing sedation.",
+"آرام‌بخشی خواب‌آور بسیار کوتاه.",
+"Dependence, memory gaps and complex sleep behaviors. Misused to chase a dreamy high.",
+"وابستگی، حفره‌های حافظه و رفتارهای پیچیده در خواب. برای رسیدن به حس رویایی سوءمصرف می‌شه."],
+["barbiturates","Barbiturates","باربیتورات‌ها","sed","caps",9,4,5,
+"Heavy drunk-like sedation and calm.",
+"آرام‌بخشی سنگین شبیه مستی و آرامش.",
+"A tiny gap between a sedating amount and a fatal one. Strong dependence and very dangerous withdrawal.",
+"فاصله‌ی بسیار کم بین مقدار آرام‌بخش و مقدار کشنده. وابستگی قوی و ترک بسیار خطرناک."],
+["methaqualone","Methaqualone (Quaaludes)","متاکوالون (کوالود)","sed","pill",8,4,4,
+"Loose, euphoric, numb relaxation, often described like being very drunk.",
+"آرامش شل، سرخوشانه و بی‌حس، که اغلب شبیه مستی شدید توصیف می‌شه.",
+"Dependence, loss of coordination, blackouts and coma in overdose. Banned in most places for good reason.",
+"وابستگی، از دست دادن هماهنگی، بلک‌اوت و کما در اوردوز. در بیشتر جاها به دلیل خوبی ممنوعه."],
+["ghb","GHB","جی‌اچ‌بی","sed","bottle",9,4,5,
+"Euphoria, sociability and a drunk-like glow that can swing suddenly into deep sleep.",
+"سرخوشی، خوش‌صحبتی و حال مستی که می‌تونه ناگهان به خواب عمیق بره.",
+"The gap between a nice effect and a coma is razor thin. Sudden unconsciousness, vomiting while out, a coma, and dependence with severe withdrawal.",
+"فاصله‌ی بین اثر خوب و کما بسیار باریکه. بیهوشی ناگهانی، استفراغ در حال بیهوشی، کما، و وابستگی با ترک شدید."],
+["gbl","GBL","جی‌بی‌ال","sed","bottle",9,4,5,
+"Turns into GHB in the body: the same euphoric, drunk-like glow.",
+"در بدن به GHB تبدیل می‌شه: همون حال سرخوشانه و مست‌مانند.",
+"Same coma and sudden-unconsciousness risk as GHB, plus a harsh chemical that burns skin and throat.",
+"همون خطر کما و بیهوشی ناگهانی GHB، به‌علاوه یک ماده‌ی شیمیایی تند که پوست و گلو رو می‌سوزونه."],
+["phenibut","Phenibut","فنی‌بوت","sed","caps",6,4,3,
+"Social calm, light euphoria and relaxation.",
+"آرامش اجتماعی، سرخوشی سبک و ریلکسیشن.",
+"Tolerance within days, dependence, a severe withdrawal with anxiety and insomnia, and overdose causing deep sedation.",
+"تحمل ظرف چند روز، وابستگی، ترک شدید با اضطراب و بی‌خوابی، و اوردوز که بیهوشی عمیق می‌سازه."],
+["gabapentin","Gabapentin","گاباپنتین","sed","caps",5,3,2,
+"Relaxation, mild euphoria and a heavy, floaty body.",
+"ریلکسیشن، سرخوشی خفیف و بدن سنگین و شناور.",
+"Dizziness, dependence and slowed breathing, especially when combined with opioids, where it raises overdose risk.",
+"سرگیجه، وابستگی و کند شدن تنفس، به‌خصوص در ترکیب با اپیوئیدها که خطر اوردوز رو بالا می‌بره."],
+["pregabalin","Pregabalin","پرگابالین","sed","caps",6,3,3,
+"Calm, mild euphoria and talkative relaxation.",
+"آرامش، سرخوشی خفیف و ریلکسیشن پرحرف.",
+"Dependence, swelling, memory and balance problems, dangerous when mixed with opioids or alcohol, and withdrawal that can include seizures.",
+"وابستگی، تورم، مشکل حافظه و تعادل، خطرناک در ترکیب با اپیوئید یا الکل، و ترک که می‌تونه تشنج داشته باشه."],
+["carisoprodol","Carisoprodol (Soma)","کاریزوپرودول (سوما)","sed","pill",6,3,3,
+"Heavy muscle relaxation and a stoned, sedated feeling.",
+"شل شدن شدید عضلات و حس منگی و آرام‌بخشی.",
+"Dependence, drowsiness, accidents, and a dangerous interaction with opioids and benzos in what is called the holy trinity.",
+"وابستگی، خواب‌آلودگی، حادثه، و تداخل خطرناک با اپیوئیدها و بنزوها."],
+["promethazine","Promethazine","پرومتازین","sed","bottle",5,2,3,
+"Deep drowsiness and a dreamy, heavy body. Often misused as part of lean.",
+"خواب‌آلودگی عمیق و بدن سنگین و رویایی. اغلب به‌عنوان بخشی از لین سوءمصرف می‌شه.",
+"Slowed breathing at high amounts, confusion, heart rhythm problems, and danger when mixed with codeine.",
+"کند شدن تنفس در مقدار بالا، گیجی، مشکل ریتم قلب، و خطر در ترکیب با کدئین."],
+
+/* ---------- PSYCHEDELICS ---------- */
+["lsd","LSD","ال‌اس‌دی","psy","blotter",4,1,1,
+"Hours of bending colors, patterns and time, with emotions and thoughts that can swing from wonder to fear.",
+"ساعت‌ها تغییر رنگ، الگو و زمان، با احساس‌ها و افکاری که می‌تونن از شگفتی تا ترس نوسان کنن.",
+"Terrifying bad trips, risky behavior while perceiving wrongly, flashbacks (HPPD), and triggering psychosis in people who are vulnerable.",
+"تریپ بد و ترسناک، رفتار پرخطر وقتی ادراک اشتباهه، فلش‌بک (HPPD)، و راه انداختن روان‌پریشی در افراد آسیب‌پذیر."],
+["lsa","LSA (Morning Glory Seeds)","ال‌اس‌ای (دانه گل صبحگاهی)","psy","nut",4,1,1,
+"A milder, sleepier, dreamier cousin of LSD with a heavy body feel.",
+"نسخه‌ی ملایم‌تر، خواب‌آلودتر و رویایی‌تر شبیه LSD با حس بدن سنگین.",
+"Heavy nausea and vomiting, cramps, raised blood pressure, and the seeds are often coated with toxic chemicals.",
+"تهوع و استفراغ شدید، گرفتگی، افزایش فشار خون، و دانه‌ها اغلب با مواد شیمیایی سمی پوشانده شدن."],
+["mushrooms","Magic Mushrooms (Psilocybin)","قارچ جادویی (سیلوسیبین)","psy","shroom",4,1,1,
+"Waves of color and meaning, laughter or deep emotion, and a sense of connection or ego loss lasting a few hours.",
+"موج‌هایی از رنگ و معنا، خنده یا احساس عمیق، و حس اتصال یا از بین رفتن «من» که چند ساعت طول می‌کشه.",
+"Frightening trips, panic, nausea, risky behavior, and picking a poisonous look-alike mushroom by mistake, which can kill.",
+"تریپ‌های ترسناک، پانیک، تهوع، رفتار پرخطر، و اشتباه گرفتن با قارچ سمی شبیهش که می‌تونه کشنده باشه."],
+["dmt","DMT","دی‌ام‌تی","psy","mol",4,1,1,
+"A very short, overwhelming burst that feels like leaving this world, with vivid entities and geometry.",
+"یک انفجار بسیار کوتاه و غرق‌کننده که حس ترک این دنیا رو می‌ده، با موجودات و هندسه‌های زنده.",
+"Extreme fear and disorientation, a sharp rise in heart rate and blood pressure, and lasting unease for some.",
+"ترس و گیجی شدید، افزایش تند ضربان قلب و فشار خون، و ناآرامی ماندگار در برخی."],
+["ayahuasca","Ayahuasca","آیواسکا","psy","flask",5,1,2,
+"A long, intense, emotional and visual journey, usually with purging and heavy introspection.",
+"سفری طولانی، شدید، احساسی و تصویری، معمولاً همراه با استفراغ و درون‌نگری سنگین.",
+"Vomiting, diarrhea, dangerous interactions with antidepressants and other drugs (serotonin syndrome), heart risks, and unsafe unsupervised ceremonies.",
+"استفراغ، اسهال، تداخل خطرناک با ضدافسردگی‌ها و داروهای دیگه (سندرم سروتونین)، خطر قلبی، و مراسم‌های بدون نظارت ایمن."],
+["mescaline","Mescaline (Peyote)","مسکالین (پیوت)","psy","cactus",4,1,1,
+"A warm, long, colorful and body-heavy psychedelic with strong visuals and often nausea first.",
+"یک توهم‌زای گرم، طولانی، رنگارنگ و سنگین برای بدن با تصاویر قوی و اغلب تهوع در ابتدا.",
+"Vomiting, raised heart rate, panic or psychosis in vulnerable people, and a very slow-growing cactus that is endangered by harvesting.",
+"استفراغ، افزایش ضربان قلب، پانیک یا روان‌پریشی در افراد آسیب‌پذیر، و کاکتوسی که خیلی دیر رشد می‌کنه و برداشتش اون رو در معرض خطر قرار داده."],
+["2cx","2C-x (2C-B and relatives)","۲سی‌ایکس (خانواده ۲سی‌بی)","psy","mol",7,1,3,
+"A mix of psychedelic visuals and stimulant energy that varies a lot between family members.",
+"ترکیبی از تصاویر توهم‌زا و انرژی محرک که بین اعضای خانواده خیلی فرق می‌کنه.",
+"Potency differs wildly between chemicals sold under similar names. Seizures, severe agitation, overheating and deaths from mix-ups.",
+"قدرت بین مواد با اسم‌های مشابه به‌شدت متفاوته. تشنج، بی‌قراری شدید، گرمازدگی و مرگ ناشی از اشتباه گرفتن."],
+["nbome","25I-NBOMe","۲۵ آی-ان‌بی‌اوم‌ای","psy","blotter",9,1,5,
+"An extremely powerful, often harsh psychedelic with intense visuals and body stimulation.",
+"یک توهم‌زای بسیار قوی و اغلب خشن با تصاویر شدید و تحریک بدن.",
+"Seizures, severe agitation, dangerously high body temperature, blood vessel spasm, and a string of deaths. Often sold on paper pretending to be LSD.",
+"تشنج، بی‌قراری شدید، دمای بدن خطرناک، اسپاسم عروق، و تعداد زیادی مرگ. اغلب روی کاغذ و به اسم LSD فروخته می‌شه."],
+["salvia","Salvia","سالویا","psy","leaf",4,1,1,
+"A very short, bizarre dissociative trip: melting space, loss of the body, sometimes laughter, sometimes terror.",
+"یک تریپ بسیار کوتاه و عجیب: ذوب شدن فضا، گم شدن بدن، گاهی خنده و گاهی وحشت.",
+"Total loss of awareness of surroundings, so injury is likely. Frightening paranoia and, for some, anxiety lasting afterwards.",
+"از دست دادن کامل آگاهی از محیط، پس احتمال آسیب بالاست. پارانویای ترسناک و در برخی اضطراب ماندگار."],
+
+/* ---------- DISSOCIATIVES ---------- */
+["ketamine","Ketamine","کتامین","diss","bottle",6,3,2,
+"Floating, numb, dreamy detachment, and at higher levels the k-hole: leaving the body completely.",
+"شناوری، بی‌حسی، جدا شدن رویایی، و در سطح بالا «ک-هول»: کاملاً از بدن خارج شدن.",
+"Severe bladder and urinary damage with regular use, memory loss, dependence, injury while numb, and danger when mixed with alcohol or opioids.",
+"آسیب شدید مثانه و مجاری ادراری در مصرف منظم، از دست دادن حافظه، وابستگی، آسیب در حالت بی‌حسی، و خطر در ترکیب با الکل یا اپیوئید."],
+["pcp","PCP","پی‌سی‌پی (گرد فرشته)","diss","mol",9,3,4,
+"Numb, disconnected, invincible feeling with distorted body and thoughts.",
+"حس بی‌حسی، جدا بودن و شکست‌ناپذیری با بدن و افکار تحریف‌شده.",
+"Violent, unpredictable behavior, extreme agitation, psychosis, injury because pain is not felt, and seizures or coma at high amounts.",
+"رفتار خشن و غیرقابل پیش‌بینی، بی‌قراری شدید، روان‌پریشی، آسیب چون درد حس نمی‌شه، و تشنج یا کما در مقدار بالا."],
+["dxm","DXM (Cough Syrup Dissociative)","دی‌ایکس‌ام (شربت سرفه)","diss","bottle",6,2,3,
+"At very high amounts, a dissociative, floating, sometimes frightening state far beyond what the syrup is for.",
+"در مقدار خیلی بالا، حالتی تجزیه‌ای، شناور و گاهی ترسناک بسیار فراتر از کاربرد شربت.",
+"Vomiting, loss of coordination, serotonin syndrome with antidepressants, dangerous combination syrups containing other drugs, and psychosis in some.",
+"استفراغ، از دست دادن هماهنگی، سندرم سروتونین با ضدافسردگی‌ها، شربت‌های ترکیبی خطرناک با مواد دیگه، و روان‌پریشی در برخی."],
+
+/* ---------- DELIRIANTS ---------- */
+["datura","Datura (Jimsonweed)","داتورا (تاتوره)","del","trumpet",10,1,5,
+"Not a high but a poisoning: vivid hallucinations that feel completely real, with confusion lasting days.",
+"نشئگی نیست، مسمومیته: توهم‌های زنده که کاملاً واقعی حس می‌شن، با گیجی چندروزه.",
+"Often ends in hospital or death. Racing heart, fever, dilated pupils, severe delirium, seizures, and people injuring themselves with no memory of it.",
+"اغلب به بیمارستان یا مرگ ختم می‌شه. تپش قلب، تب، مردمک گشاد، دلیریوم شدید، تشنج، و آسیب به خود بدون یادآوری."],
+["dph","DPH (Diphenhydramine / Benadryl)","دی‌پی‌اچ (دیفن‌هیدرامین / بنادریل)","del","caps",6,2,3,
+"At far above allergy amounts: strange, dark, confusing hallucinations that people do not realize are fake.",
+"در مقدار بسیار بالاتر از آلرژی: توهم‌های عجیب، تیره و گیج‌کننده که فرد متوجه غیرواقعی بودنشون نمی‌شه.",
+"Delirium, racing heart, urinary retention, seizures and heart rhythm failure. The experience is rarely enjoyable and often frightening.",
+"دلیریوم، تپش قلب، احتباس ادرار، تشنج و اختلال ریتم قلب. تجربه به‌ندرت خوشاینده و اغلب ترسناکه."],
+["nutmeg","Nutmeg","جوز هندی","del","nut",5,1,2,
+"A long, foggy, heavy, uncomfortable intoxication in huge amounts.",
+"یک مستی طولانی، مه‌آلود، سنگین و ناخوشایند در مقدار بسیار زیاد.",
+"Intense nausea, vomiting, racing heart, dry mouth, confusion, and a hangover that can last up to two days. Many never try it twice.",
+"تهوع شدید، استفراغ، تپش قلب، خشکی دهان، گیجی، و خماری که تا دو روز می‌مونه. خیلی‌ها دوباره امتحانش نمی‌کنن."],
+
+/* ---------- CANNABIS ---------- */
+["weed","Weed (Cannabis)","ماریجوانا (گراس)","cann","leaf",4,2,1,
+"Relaxation, giggles, heightened senses and hunger, with slowed time. It can be sleepy or anxious depending on the strain and the person.",
+"آرامش، خنده، حساس شدن حواس و گرسنگی، با کند شدن زمان. بسته به رقم و فرد می‌تونه خواب‌آلود یا اضطرابی باشه.",
+"Anxiety and paranoia in some, memory and focus problems, dependence in about one in ten users, lung irritation from smoke, and impaired driving.",
+"اضطراب و پارانویا در برخی، مشکل حافظه و تمرکز، وابستگی در حدود یک نفر از هر ده مصرف‌کننده، تحریک ریه از دود، و اختلال رانندگی."],
+["hashish","Hashish","حشیش","cann","cube",5,2,1,
+"A heavier, more sedating cannabis high because the resin is concentrated.",
+"نشئگی سنگین‌تر و آرام‌بخش‌تر از ماریجوانا چون رزین غلیظ‌تره.",
+"Stronger dependence risk than plant, throat and lung irritation, and street blocks that may be mixed with other substances.",
+"خطر وابستگی بیشتر از گیاه، تحریک گلو و ریه، و بلوک‌های خیابانی که ممکنه با مواد دیگه مخلوط شده باشن."],
+["wax","Wax (THC Concentrate)","واکس (عصاره THC)","cann","cube",6,3,1,
+"An extremely strong, fast, overwhelming high from very concentrated THC.",
+"نشئگی بسیار قوی، سریع و غرق‌کننده از THC خیلی غلیظ.",
+"Panic, vomiting, psychosis and heavy dependence. Tolerance shoots up, and some concentrates carry solvent residue.",
+"پانیک، استفراغ، روان‌پریشی و وابستگی سنگین. تحمل خیلی سریع بالا می‌ره و بعضی عصاره‌ها باقیمانده حلال دارن."],
+["dabs","Dabs","دَب‌ها","cann","cube",6,3,2,
+"Flash-hot vaporized concentrates that hit like a wall: sudden, huge and often too much.",
+"عصاره‌های داغ و بخارشده که مثل دیوار می‌خورن: ناگهانی، عظیم و اغلب بیش از حد.",
+"Panic, passing out, vomiting, psychosis, severe dependence, burns, and lung irritation from the high heat.",
+"پانیک، از حال رفتن، استفراغ، روان‌پریشی، وابستگی شدید، سوختگی، و تحریک ریه از گرمای بالا."],
+["edibles","THC Edibles","خوراکی‌های THC","cann","cube",5,2,1,
+"A body-heavy, long high that starts slowly, often after an hour or more.",
+"نشئگی طولانی و سنگین برای بدن که کند شروع می‌شه، اغلب بعد از یک ساعت یا بیشتر.",
+"The slow start makes people eat more, then get hours of panic, vomiting and fear. Children and pets can eat them by accident.",
+"شروع کند باعث می‌شه آدم‌ها بیشتر بخورن و بعد ساعت‌ها پانیک، استفراغ و ترس تجربه کنن. کودکان و حیوانات می‌تونن تصادفی بخورنشون."],
+["cartridge","THC Cartridge","کارتریج THC","cann","vape",6,3,1,
+"A fast, strong, discreet vapor high with intense THC.",
+"نشئگی سریع، قوی و بی‌سروصدا از بخار با THC شدید.",
+"Unregulated carts can contain harmful additives. Vitamin E acetate was linked to a serious lung injury (EVALI) and deaths.",
+"کارتریج‌های بدون کنترل می‌تونن افزودنی‌های مضر داشته باشن. ویتامین E استات با یک آسیب جدی ریه (EVALI) و مرگ‌ها مرتبط شد."],
+["distillate","THC Distillate","دیستیلیت THC","cann","bottle",6,3,1,
+"A purified, very high-strength THC oil that creates a clean, powerful high.",
+"روغن THC تصفیه‌شده و بسیار قوی که نشئگی تمیز و قدرتمندی می‌سازه.",
+"Very high potency means fast tolerance, dependence and panic. Quality is unverified when it is not made legally.",
+"قدرت بسیار بالا یعنی تحمل و وابستگی سریع و پانیک. وقتی قانونی تولید نشده کیفیت تأییدنشده‌ست."],
+["spice","Synthetic Cannabinoids (Spice / K2)","کانابینوئیدهای سنتتیک (اسپایس / K2)","cann","leaf",9,4,4,
+"A cannabis-like high that can be wildly stronger, harsher and more frightening than the real plant.",
+"یک نشئگی شبیه کانابیس که می‌تونه بسیار قوی‌تر، خشن‌تر و ترسناک‌تر از گیاه واقعی باشه.",
+"Unpredictable chemicals sprayed on herbs: seizures, psychosis, kidney injury, heart problems, violent behavior, and deaths in clusters.",
+"مواد شیمیایی غیرقابل پیش‌بینی که روی گیاه اسپری شدن: تشنج، روان‌پریشی، آسیب کلیه، مشکل قلبی، رفتار خشن، و مرگ‌های گروهی."],
+
+/* ---------- ALCOHOL ---------- */
+["alcohol","Alcohol (Ethanol)","الکل (اتانول)","alc","glass",7,4,4,
+"Loosened inhibitions, warmth and sociability first; then clumsiness, slurring, memory gaps and heavy sleep.",
+"اول کم شدن ترس و خجالت، گرما و خوش‌صحبتی؛ بعد ناهماهنگی، بریده‌بریده حرف زدن، حفره‌های حافظه و خواب سنگین.",
+"Linked to over 200 diseases: liver damage, many cancers, heart disease, dependence, accidents, violence. Withdrawal is one of the few that can kill.",
+"با بیش از ۲۰۰ بیماری مرتبطه: آسیب کبد، سرطان‌های زیاد، بیماری قلبی، وابستگی، حادثه، خشونت. ترک آن یکی از معدود ترک‌هایی است که می‌تونه بکشه."],
+["lightbeer","Light Beer","آبجو سبک","alc","glass",4,3,2,
+"A mild, slow buzz and relaxed feeling at roughly 3 to 4 percent alcohol.",
+"حال ملایم و کند و حس آرامش، با حدود ۳ تا ۴ درصد الکل.",
+"Lighter in alcohol, but easy to drink in large quantities, so the same harms arrive more quietly: weight gain, liver strain, dependence.",
+"الکل کمتری داره ولی مقدار زیادش آسون خورده می‌شه، پس همان آسیب‌ها آروم‌تر میان: افزایش وزن، فشار به کبد، وابستگی."],
+["ipa","IPA Beer","آبجوی آی‌پی‌ای","alc","glass",5,3,2,
+"A bitter, stronger beer, usually 6 to 7 percent alcohol, that builds a buzz more quickly than lager.",
+"آبجوی تلخ‌تر و قوی‌تر، معمولاً ۶ تا ۷ درصد الکل، که سریع‌تر از لاگر مستی می‌سازه.",
+"More alcohol per glass than people expect, which makes it easy to drink beyond your limit. Same liver, heart and dependence risks.",
+"الکل هر لیوان بیشتر از انتظاره و عبور از حد رو آسون می‌کنه. همون خطر کبد، قلب و وابستگی."],
+["cider","Hard Cider","سیب‌شراب (هارد سایدر)","alc","glass",4,3,2,
+"A sweet, fizzy, easy drink at about 5 percent alcohol that hides how much you have had.",
+"یک نوشیدنی شیرین و گازدار با حدود ۵ درصد الکل که میزان مصرف رو پنهان می‌کنه.",
+"Sugar masks the alcohol, so people drink faster. Weight gain, dental damage and the usual alcohol risks.",
+"شکر الکل رو پنهان می‌کنه و آدم‌ها سریع‌تر می‌خورن. افزایش وزن، آسیب دندان و خطرهای معمول الکل."],
+["mead","Mead","میدِ عسلی","alc","wine",5,3,2,
+"A honey wine, often 8 to 14 percent alcohol, sweet and smooth so it goes down fast.",
+"شراب عسل، اغلب ۸ تا ۱۴ درصد الکل، شیرین و نرم که سریع پایین می‌ره.",
+"Sweetness hides strength, so intoxication creeps up. Same liver, brain and dependence harms as other alcohol.",
+"شیرینی قدرت رو پنهان می‌کنه و مستی یواشکی میاد. همون آسیب‌های کبد، مغز و وابستگی بقیه الکل‌ها."],
+["redwine","Red Wine","شراب قرمز","alc","wine",5,3,2,
+"Warm, relaxing buzz at about 12 to 15 percent alcohol.",
+"حال گرم و آرامش‌بخش با حدود ۱۲ تا ۱۵ درصد الکل.",
+"The old idea that red wine is good for the heart has not held up. Any benefit is small and outweighed by cancer, liver and dependence risks.",
+"ایده‌ی قدیمی مفید بودن شراب قرمز برای قلب پایدار نموند. فایده‌ی احتمالی کمه و خطر سرطان، کبد و وابستگی بیشتره."],
+["whitewine","White Wine","شراب سفید","alc","wine",5,3,2,
+"Light, crisp, social buzz at about 11 to 14 percent alcohol.",
+"حال سبک، تازه و اجتماعی با حدود ۱۱ تا ۱۴ درصد الکل.",
+"Large glasses make it easy to drink more than you think. The usual liver, cancer and dependence risks apply.",
+"لیوان‌های بزرگ باعث می‌شه بیشتر از چیزی که فکر می‌کنی بخوری. خطرهای معمول کبد، سرطان و وابستگی."],
+["sake","Sake","ساکه","alc","flask",5,3,2,
+"Smooth, warm rice wine around 14 to 16 percent alcohol that is often drunk in many small rounds.",
+"شراب برنج نرم و گرم با حدود ۱۴ تا ۱۶ درصد الکل که اغلب در دورهای کوچک متعدد نوشیده می‌شه.",
+"Small cups hide the total amount, so the buzz grows without notice. The usual alcohol harms apply.",
+"فنجان‌های کوچک مقدار کل رو پنهان می‌کنن و مستی بی‌خبر بالا می‌ره. همون آسیب‌های معمول الکل."],
+["liqueur","Liqueur","لیکور","alc","bottle",6,3,3,
+"Sweet, syrupy drinks at roughly 15 to 30 percent alcohol that taste like dessert.",
+"نوشیدنی‌های شیرین و غلیظ با حدود ۱۵ تا ۳۰ درصد الکل که مزه دسر می‌دن.",
+"Heavy sugar hides strong alcohol. Fast drunkenness, nausea, hangovers and weight gain on top of the usual risks.",
+"شکر زیاد الکل قوی رو پنهان می‌کنه. مستی سریع، تهوع، خماری و افزایش وزن علاوه بر خطرهای معمول."],
+["liquor","Liquor (Spirits)","نوشیدنی‌های قوی (ویسکی، ودکا ...)","alc","bottle",7,4,4,
+"A fast, strong hit at about 40 percent alcohol: quick warmth, loud confidence, then heavy impairment.",
+"اثر سریع و قوی با حدود ۴۰ درصد الکل: گرمای سریع، اعتمادبه‌نفس بلند، بعد اختلال سنگین.",
+"Alcohol poisoning comes quickly because it is so concentrated. Blackouts, aggression, accidents, and rapid liver damage.",
+"چون خیلی غلیظه مسمومیت الکلی سریع میاد. بلک‌اوت، پرخاشگری، حادثه و آسیب سریع کبد."],
+["moonshine","Moonshine (Homemade Spirits)","مشروب دست‌ساز","alc","bottle",9,4,5,
+"A harsh, very strong spirit of unknown strength.",
+"یک نوشیدنی خشن و بسیار قوی با قدرت نامعلوم.",
+"Methanol contamination can cause blindness, organ failure and death. Many mass-poisoning outbreaks have come from homemade alcohol. You cannot see, smell or taste it.",
+"آلودگی به متانول می‌تونه کوری، نارسایی اندام‌ها و مرگ بیاره. بسیاری از مسمومیت‌های گروهی از الکل دست‌ساز بوده. با چشم، بو یا مزه نمی‌شه تشخیصش داد."],
+
+/* ---------- NICOTINE ---------- */
+["nicotine","Nicotine","نیکوتین","nic","mol",6,5,1,
+"A quick lift and calm within seconds, then a fast fade that drives you back for more.",
+"افزایش حال و آرامش ظرف چند ثانیه، بعد محو شدن سریع که آدم رو دوباره می‌کشونه.",
+"One of the most addictive substances there is. Raises heart rate and blood pressure; harms blood vessels and, in pregnancy, the baby.",
+"از اعتیادآورترین مواد موجوده. ضربان و فشار خون رو بالا می‌بره؛ به رگ‌ها و در بارداری به جنین آسیب می‌زنه."],
+["cigarettes","Cigarettes","سیگار","nic","cig",8,5,1,
+"A few minutes of calm and focus that only treat the withdrawal from the last cigarette.",
+"چند دقیقه آرامش و تمرکز که فقط ترک سیگار قبلی رو درمان می‌کنه.",
+"Smoking kills about half of long-term users. Lung cancer, COPD, heart attack, stroke, and harm to everyone who breathes the smoke.",
+"سیگار حدود نیمی از مصرف‌کنندگان بلندمدت رو می‌کشه. سرطان ریه، COPD، حمله قلبی، سکته، و آسیب به همه‌ی کسانی که دود رو تنفس می‌کنن."],
+["cigar","Cigar","سیگار برگ","nic","cigar",6,4,1,
+"A slow, heavy nicotine hit and a relaxing ritual.",
+"یک اثر نیکوتین کند و سنگین و یک آیین آرام‌بخش.",
+"Often wrongly thought safe because people do not inhale. Mouth, throat and lung cancers, and nicotine still enters through the mouth.",
+"اغلب اشتباهاً بی‌خطر فکر می‌شه چون پک عمیق نمی‌زنن. سرطان دهان، گلو و ریه، و نیکوتین همچنان از دهان جذب می‌شه."],
+["tobacco","Tobacco (Pipe, Hookah, Roll-up)","تنباکو (پیپ، قلیان، رول)","nic","leaf",7,5,1,
+"A slow, social nicotine hit. Hookah sessions feel gentle but last a long time.",
+"یک اثر نیکوتین کند و اجتماعی. جلسه‌ی قلیان ملایم حس می‌شه ولی خیلی طول می‌کشه.",
+"A hookah session can mean far more smoke than a cigarette, plus carbon monoxide. Cancer, lung disease and heart disease.",
+"یک جلسه قلیان می‌تونه دود خیلی بیشتری از سیگار داشته باشه، به‌علاوه مونوکسید کربن. سرطان، بیماری ریه و بیماری قلبی."],
+["vape","Nicotine Vape","ویپ نیکوتین","nic","vape",5,4,1,
+"A fast nicotine hit, sometimes stronger than cigarettes in modern high-strength pods.",
+"اثر سریع نیکوتین که در پادهای قوی امروزی گاهی از سیگار هم شدیدتره.",
+"Less harmful than smoking, but not safe. Very high nicotine intake, lung irritation, young people getting hooked, and unregulated liquids.",
+"آسیب کمتر از سیگار ولی بی‌خطر نیست. جذب نیکوتین بسیار بالا، تحریک ریه، معتاد شدن جوان‌ها، و مایعات بدون کنترل."],
+["pouches","Nicotine Pouches (Zyn)","پوچ نیکوتین (زین)","nic","pouch",4,4,1,
+"A discreet, smokeless nicotine buzz and a mild lift under the lip.",
+"یک اثر نیکوتین مخفی و بی‌دود و کمی افزایش حال زیر لب.",
+"No smoke, but strong addiction, gum irritation, hiccups, nausea and heart rate rise. Easy to use all day without noticing.",
+"بدون دود، ولی اعتیاد قوی، تحریک لثه، سکسکه، تهوع و افزایش ضربان قلب. آسونه که تمام روز بدون توجه استفاده بشه."],
+
+/* ---------- INHALANTS ---------- */
+["nitrous","Nitrous Oxide (Whippets)","نیتروس اکسید (گاز خنده)","inh","can",5,2,2,
+"A few seconds of giggly, floaty, warbling euphoria that fades fast.",
+"چند ثانیه سرخوشی خنده‌دار، شناور و موج‌دار که سریع محو می‌شه.",
+"Falls, fainting, oxygen starvation, and lasting nerve damage and numb legs from vitamin B12 loss. Frostbite from the gas.",
+"افتادن، غش، کمبود اکسیژن، و آسیب عصبی ماندگار و بی‌حسی پا از کمبود ویتامین B12. سرمازدگی از گاز."],
+["poppers","Poppers (Alkyl Nitrites)","پاپرز (آلکیل نیتریت)","inh","bottle",5,1,2,
+"A short head rush, warmth and flushing with loosened muscles.",
+"یک موج کوتاه در سر، گرما و برافروختگی با شل شدن عضلات.",
+"Dizziness, fainting, a sudden blood-pressure drop that is deadly with erectile drugs like Viagra, eye damage, and chemical burns if swallowed.",
+"سرگیجه، غش، افت ناگهانی فشار خون که با داروهای نعوظ مثل ویاگرا کشنده‌ست، آسیب چشم، و سوختگی شیمیایی در صورت بلعیدن."],
+["ether","Diethyl Ether","دی‌اتیل اتر","inh","flask",7,2,3,
+"Drunk-like dizziness and a floaty anesthetic haze, with a strong smell.",
+"سرگیجه شبیه مستی و مه بیهوشی‌آور شناور، با بوی تند.",
+"A narrow gap between a buzz and unconsciousness, vomiting, and an extreme fire and explosion hazard. It forms explosive peroxides as it ages.",
+"فاصله‌ی باریک بین سرخوشی و بیهوشی، استفراغ، و خطر شدید آتش‌سوزی و انفجار. با گذشت زمان پراکسیدهای انفجاری می‌سازه."],
+["glue","Glue & Solvents","چسب و حلال‌ها","inh","tube",8,3,4,
+"A woozy, drunk-like dizziness and laughter, with distortion lasting minutes.",
+"سرگیجه و خنده‌ی شبیه مستی و منگی، با اعوجاج چند دقیقه‌ای.",
+"Sudden sniffing death, even the first time. Permanent brain, liver and kidney damage, suffocation, and burning of the nose and mouth.",
+"مرگ ناگهانی ناشی از استنشاق، حتی بار اول. آسیب دائمی مغز، کبد و کلیه، خفگی، و سوختگی بینی و دهان."],
+["jenkem","Jenkem","جنکم","inh","flask",5,1,2,
+"Claimed to produce a dizzy buzz, though evidence that it does anything beyond sickness is thin. Often an urban myth.",
+"ادعا می‌شه سرگیجه‌ی خوشایند می‌ده، ولی شواهدی که چیزی بیشتر از بیماری بسازه ضعیفه. اغلب یک افسانه‌ی شهریه.",
+"Breathing fumes from fermented waste means toxic gases, oxygen starvation, headaches, vomiting and infection risk.",
+"تنفس بخارات پسماند تخمیرشده یعنی گازهای سمی، کمبود اکسیژن، سردرد، استفراغ و خطر عفونت."],
+
+/* ---------- OTHER ---------- */
+["viagra","Viagra (Sildenafil)","ویاگرا (سیلدنافیل)","other","pill",3,1,2,
+"Not a high at all: it only helps blood flow. Misused for performance or mixed with party drugs.",
+"اصلاً نشئگی نیست: فقط جریان خون رو کمک می‌کنه. برای عملکرد یا در ترکیب با مواد مهمانی سوءمصرف می‌شه.",
+"Headache, flushing, vision changes, and a deadly blood-pressure crash when mixed with nitrate medicines or poppers. Fake pills are common.",
+"سردرد، برافروختگی، تغییر دید، و افت کشنده‌ی فشار خون در ترکیب با داروهای نیترات یا پاپرز. قرص‌های تقلبی زیاده."],
+["estrogen","Estrogen","استروژن","other","pill",3,0,1,
+"No high. A hormone that changes the body over time when it is used medically.",
+"نشئگی ندارد. هورمونی که در مصرف پزشکی به‌مرور بدن رو تغییر می‌ده.",
+"Used without supervision it can raise the risk of blood clots, liver strain and mood swings. Right dosing needs blood tests and a doctor.",
+"بدون نظارت می‌تونه خطر لخته خون، فشار به کبد و نوسان خلق رو بالا ببره. مقدار درست آزمایش خون و پزشک می‌خواد."],
+["steroids","Anabolic Steroids","استروئیدهای آنابولیک","other","bottle",6,2,2,
+"No high, but a surge in strength, confidence and aggression with muscle growth.",
+"نشئگی ندارد، ولی افزایش قدرت، اعتمادبه‌نفس و پرخاشگری همراه با رشد عضله.",
+"Heart enlargement, liver damage, acne, hair loss, infertility, mood swings and rage, and a hormone system that may stay damaged.",
+"بزرگ شدن قلب، آسیب کبد، آکنه، ریزش مو، ناباروری، نوسان خلق و خشم، و سیستم هورمونی که ممکنه آسیب‌دیده بمونه."],
+["mirtazapine","Mirtazapine","میرتازاپین","other","pill",3,1,2,
+"A prescribed antidepressant that makes you sleepy and hungry. Not a recreational high.",
+"یک ضدافسردگی تجویزی که خواب‌آلودگی و گرسنگی می‌آره. نشئگی تفریحی نیست.",
+"Weight gain, drowsiness, and a dangerous serotonin reaction when mixed with some drugs. Never stop suddenly without a doctor.",
+"افزایش وزن، خواب‌آلودگی، و واکنش خطرناک سروتونینی در ترکیب با بعضی مواد. هیچ‌وقت ناگهانی بدون پزشک قطع نکن."],
+["bluelotus","Blue Lotus","نیلوفر آبی","other","lotus",3,1,1,
+"A mild, dreamy, slightly sedating herbal effect, usually in tea or extracts.",
+"اثر گیاهی ملایم، رویایی و کمی آرام‌بخش، معمولاً در چای یا عصاره.",
+"Drowsiness and nausea, unclear strength between products, and dangerous when mixed with sedatives or alcohol.",
+"خواب‌آلودگی و تهوع، قدرت نامشخص بین محصولات، و خطرناک در ترکیب با آرام‌بخش‌ها یا الکل."],
+["fakelean","Fake Lean","لین تقلبی","other","bottle",3,1,1,
+"A sweet purple drink made without codeine, usually from soda, candy or cough products.",
+"یک نوشیدنی بنفش شیرین بدون کدئین، معمولاً از نوشابه، آبنبات یا محصولات سرفه.",
+"Heavy sugar, tooth damage and stomach upset. If it contains antihistamines or cough ingredients it can still cause drowsiness and confusion.",
+"شکر زیاد، آسیب دندان و ناراحتی معده. اگه آنتی‌هیستامین یا مواد سرفه داشته باشه همچنان خواب‌آلودگی و گیجی می‌سازه."],
+
+/* ---------- RECOVERY ---------- */
+["sobriety","Sobriety","هوشیاری (ترک)","safe","orb",0,0,0,
+"Clear head, steady mood, real sleep, money and time back, and being present for people who matter.",
+"ذهن روشن، خلق پایدار، خواب واقعی، پس گرفتن پول و وقت، و حاضر بودن برای آدم‌هایی که مهم‌اند.",
+"Not harmful. Early weeks can feel rough. Support from people, treatment and time is what makes it last.",
+"آسیبی نداره. هفته‌های اول ممکنه سخت باشه. حمایت آدم‌ها، درمان و زمان باعث می‌شه پایدار بمونه."]
+];
+
+</script>
+<script>
+/* ===== 3D specimen builders (three.js r128). Each returns a Group fitted to ~2.3 units ===== */
+function seedRand(s){var h=1779033703^s.length,i;for(i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+ return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+function M(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.12},o||{}))}
+function GL(c,op){return new THREE.MeshStandardMaterial({color:c,transparent:true,opacity:op||.45,roughness:.12,metalness:.1,side:THREE.DoubleSide,depthWrite:false})}
+function GW(c,k){return new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:k||1,roughness:.4})}
+function mesh(g,m,x,y,z){var o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);return o}
+function lathe(p,m,seg){return new THREE.Mesh(new THREE.LatheGeometry(p.map(function(a){return new THREE.Vector2(a[0],a[1])}),seg||48),m)}
+function bond(a,b,m,r){var d=new THREE.Vector3().subVectors(b,a),L=d.length(),o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,10),m);
+ o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o}
+function fit(g,size){var b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()),w=new THREE.Group();
+ g.position.sub(c);w.add(g);w.scale.setScalar(size/Math.max(s.x,s.y,s.z,.001));return w}
+
+var B={};
+B.pill=function(ac,id){var g=new THREE.Group(),w=M('#f2eff8',{roughness:.32});
+ g.add(mesh(new THREE.CylinderGeometry(.85,.85,.3,56),w));
+ var rim=mesh(new THREE.TorusGeometry(.85,.15,16,56),w);rim.rotation.x=Math.PI/2;g.add(rim);
+ g.add(mesh(new THREE.BoxGeometry(1.7,.03,.06),M('#b2aac8'),0,.16,0));
+ g.add(mesh(new THREE.CylinderGeometry(.2,.2,.02,24),GW(ac,.9),.42,.17,.32));
+ g.add(mesh(new THREE.CylinderGeometry(.12,.12,.02,24),GW(ac,.6),-.42,.17,-.32));return g};
+B.caps=function(ac){var g=new THREE.Group(),a=M(ac,{emissive:ac,emissiveIntensity:.3,roughness:.28}),b=M('#f2eff8',{roughness:.28});
+ g.add(mesh(new THREE.CylinderGeometry(.38,.38,.7,32),a,0,.35,0),mesh(new THREE.SphereGeometry(.38,32,16),a,0,.7,0),
+ mesh(new THREE.CylinderGeometry(.38,.38,.7,32),b,0,-.35,0),mesh(new THREE.SphereGeometry(.38,32,16),b,0,-.7,0));g.rotation.z=.7;return g};
+B.crystal=function(ac,id){var r=seedRand(id),g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:'#eaf4ff',roughness:.12,metalness:.3,flatShading:true,emissive:ac,emissiveIntensity:.16});
+ for(var i=0;i<9;i++){var o=mesh(new THREE.OctahedronGeometry(.28+r()*.3,0),m,(r()-.5)*1.3,(r()-.3)*.9,(r()-.5)*1.3);o.scale.set(1,1.2+r()*1.4,1);o.rotation.set(r()*3,r()*3,r()*3);g.add(o)}return g};
+B.mol=function(ac,id){var r=seedRand(id),g=new THREE.Group(),R=.5,
+ C=M('#dfe6ff',{roughness:.28}),N=M('#3d7bff',{emissive:'#3d7bff',emissiveIntensity:.4}),O=M('#ff3d4f',{emissive:'#ff3d4f',emissiveIntensity:.4}),H=M(ac,{emissive:ac,emissiveIntensity:.7}),bm=M('#8277a3',{roughness:.5}),all=[];
+ function atom(p,m,s){g.add(mesh(new THREE.SphereGeometry(s,20,14),m,p.x,p.y,p.z));all.push(p)}
+ function ring(c){var v=[],i,p;for(i=0;i<6;i++){var a=i*Math.PI/3;v.push(new THREE.Vector3(c.x+Math.cos(a)*R,c.y+Math.sin(a)*R,c.z))}
+  for(i=0;i<6;i++){g.add(bond(v[i],v[(i+1)%6],bm,.035))}
+  v.forEach(function(p){if(!all.some(function(q){return q.distanceTo(p)<.05}))atom(p,r()<.15?N:C,.13)});return v}
+ var v1=ring(new THREE.Vector3()),vs=v1.slice();
+ if(r()<.62){var off=new THREE.Vector3(Math.cos(Math.PI/6),Math.sin(Math.PI/6),0).multiplyScalar(Math.sqrt(3)*R);vs=vs.concat(ring(off))}
+ var k=2+Math.floor(r()*3);
+ for(var j=0;j<k;j++){var p=vs[Math.floor(r()*vs.length)],d=p.clone();d.z=0;if(d.length()<.01)d.set(1,0,0);d.normalize();d.z=(r()-.5)*.9;d.normalize();
+  var q=p.clone().addScaledVector(d,.62),m=r()<.4?O:(r()<.5?N:C);g.add(bond(p,q,bm,.035));atom(q,m,.14);
+  if(r()<.7){var d2=new THREE.Vector3(r()-.5,r()-.5,r()-.5).normalize(),q2=q.clone().addScaledVector(d2,.55);g.add(bond(q,q2,bm,.035));atom(q2,r()<.5?H:C,.11)}}
+ g.rotation.set(r()*.8,r()*.8,r()*.5);return g};
+B.shroom=function(ac){var g=new THREE.Group(),cap=mesh(new THREE.SphereGeometry(.85,40,20,0,Math.PI*2,0,Math.PI/2),M('#b98a4e',{roughness:.6}),0,.3,0);cap.scale.y=.7;
+ g.add(cap,mesh(new THREE.CylinderGeometry(.14,.2,1.2,24),M('#f1e8d6',{roughness:.7}),0,-.3,0),
+ mesh(new THREE.TorusGeometry(.6,.025,8,40),GW(ac,1.2),0,.3,0).rotateX(Math.PI/2));
+ g.add(mesh(new THREE.SphereGeometry(.18,16,10),M('#d9b57a'),0,.62,0));return g};
+B.leaf=function(ac){var g=new THREE.Group(),m=M(ac,{emissive:ac,emissiveIntensity:.28,roughness:.5,side:THREE.DoubleSide}),A=[0,-28,28,-56,56,-82,82],Ln=[1.35,1.2,1.2,.95,.95,.6,.6];
+ A.forEach(function(a,i){var l=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),m);l.scale.set(.13,Ln[i]/2,.02);l.position.y=Ln[i]/2;var p=new THREE.Group();p.add(l);p.rotation.z=a*Math.PI/180;g.add(p)});
+ g.add(mesh(new THREE.CylinderGeometry(.03,.03,.7,8),m,0,-.35,0));return g};
+B.cube=function(ac,id){var g=new THREE.Group();
+ if(id==='edibles'){['#ff4fa3','#3dff7a','#ffb02e'].forEach(function(c,i){var o=mesh(new THREE.BoxGeometry(.6,.4,.6),M(c,{roughness:.25,emissive:c,emissiveIntensity:.15}),(i-1)*.7,0,(i%2)*.4);o.rotation.y=i;g.add(o)});return g}
+ var col=id==='hashish'?'#5e4224':'#e8a800';g.add(mesh(new THREE.BoxGeometry(1.2,.6,.9),M(col,{roughness:.35,emissive:col,emissiveIntensity:id==='hashish'?0:.25}),0,0,0));
+ if(id==='dabs'){g.add(mesh(new THREE.SphereGeometry(.22,16,12),GW(ac,.8),0,.45,0))}return g};
+B.bottle=function(ac,id){var r=seedRand(id),g=new THREE.Group(),H=.9+r()*.35,W=.46+r()*.12;
+ g.add(lathe([[0,0],[W,0],[W+.02,.1],[W+.02,1.3*H],[.3,1.75*H],[.2,1.9*H],[.2,2.3*H],[.24,2.3*H],[.24,2.42*H],[0,2.42*H]],GL('#1c2a3c',.55)));
+ g.add(lathe([[0,.05],[W-.05,.05],[W-.05,1.15*H],[.28,1.5*H],[0,1.5*H]],M(ac,{emissive:ac,emissiveIntensity:.55,roughness:.2})));
+ g.add(mesh(new THREE.CylinderGeometry(.26,.26,.2*H,24),M('#c9c4d8',{metalness:.7,roughness:.25}),0,2.4*H,0));
+ g.add(mesh(new THREE.CylinderGeometry(W+.035,W+.035,.55,40,1,true,0,Math.PI*1.3),new THREE.MeshStandardMaterial({color:'#f4f0ff',side:THREE.DoubleSide,roughness:.6}),0,.65*H,0));return g};
+B.glass=function(ac,id){var g=new THREE.Group(),col={lightbeer:'#ffe27a',ipa:'#e8891a',cider:'#d8b25a',alcohol:'#e59a2a'}[id]||'#ffb21a';
+ if(id==='alcohol'){g.add(lathe([[0,0],[.55,0],[.6,1.1]],GL('#cfe6ff',.35)),lathe([[0,.06],[.5,.06],[.55,.85],[0,.85]],M(col,{emissive:col,emissiveIntensity:.5,roughness:.15})));
+  [[-.2,.95,0],[.2,.9,.15]].forEach(function(p,i){var o=mesh(new THREE.BoxGeometry(.32,.32,.32),GL('#e8f6ff',.55),p[0],p[1],p[2]);o.rotation.set(i,i*2,.4);g.add(o)});return g}
+ g.add(lathe([[0,0],[.5,0],[.63,1.6]],GL('#cfe6ff',.3)),lathe([[0,.06],[.48,.06],[.59,1.3],[0,1.3]],M(col,{emissive:col,emissiveIntensity:.5,roughness:.15})),
+ lathe([[0,1.3],[.59,1.3],[.62,1.55],[.4,1.72],[0,1.75]],M('#fffaf0',{roughness:.9})));return g};
+B.wine=function(ac,id){var g=new THREE.Group(),col={redwine:'#7d0f2a',whitewine:'#ead67a',mead:'#e0a21c'}[id]||'#e0a21c';
+ g.add(lathe([[0,.85],[.3,.9],[.52,1.2],[.55,1.65],[.46,2.1]],GL('#cfe6ff',.3)),lathe([[0,.9],[.28,.95],[.48,1.2],[.5,1.5],[0,1.5]],M(col,{emissive:col,emissiveIntensity:.45,roughness:.15})),
+ mesh(new THREE.CylinderGeometry(.04,.04,.85,12),GL('#cfe6ff',.5),0,.42,0),mesh(new THREE.CylinderGeometry(.4,.4,.05,32),GL('#cfe6ff',.5),0,0,0));return g};
+B.flask=function(ac,id){var g=new THREE.Group();
+ g.add(mesh(new THREE.SphereGeometry(.75,32,24),GL('#cfe6ff',.3),0,0,0),mesh(new THREE.CylinderGeometry(.2,.2,.9,20,1,true),GL('#cfe6ff',.3),0,1,0),
+ mesh(new THREE.SphereGeometry(.62,24,16,0,Math.PI*2,Math.PI/2.4,Math.PI),M(ac,{emissive:ac,emissiveIntensity:.55,roughness:.2}),0,0,0),
+ mesh(new THREE.CylinderGeometry(.17,.14,.26,16),M('#8a5a30'),0,1.5,0));return g};
+B.cup=function(ac){var g=new THREE.Group(),w=M('#f4f0ff',{roughness:.3,side:THREE.DoubleSide});
+ g.add(lathe([[0,0],[.4,0],[.55,.9]],w),mesh(new THREE.CylinderGeometry(.53,.53,.02,32),M('#3b2310',{roughness:.2}),0,.8,0),mesh(new THREE.CylinderGeometry(.9,.9,.05,40),w,0,-.03,0));
+ var h=mesh(new THREE.TorusGeometry(.27,.07,10,24,Math.PI),w,.62,.45,0);h.rotation.z=-Math.PI/2;g.add(h);return g};
+B.can=function(ac){var g=new THREE.Group(),m=M(ac,{metalness:.6,roughness:.25,emissive:ac,emissiveIntensity:.2});
+ g.add(mesh(new THREE.CylinderGeometry(.45,.45,1.5,36),m),mesh(new THREE.TorusGeometry(.45,.04,8,36),M('#d8d4e6',{metalness:.8,roughness:.2}),0,.75,0).rotateX(Math.PI/2),
+ mesh(new THREE.TorusGeometry(.45,.04,8,36),M('#d8d4e6',{metalness:.8,roughness:.2}),0,-.75,0).rotateX(Math.PI/2),
+ mesh(new THREE.BoxGeometry(.22,.03,.12),M('#d8d4e6',{metalness:.8}),0,.76,0),mesh(new THREE.CylinderGeometry(.455,.455,.4,36,1,true),M('#0b0b0b',{side:THREE.DoubleSide}),0,.1,0));return g};
+B.tube=function(ac){var g=new THREE.Group();
+ g.add(mesh(new THREE.CylinderGeometry(.3,.3,1.4,28),M('#f4f0ff',{roughness:.35})),mesh(new THREE.CylinderGeometry(.3,.3,.5,28),M(ac,{emissive:ac,emissiveIntensity:.35}),0,-.4,0),
+ mesh(new THREE.CylinderGeometry(.09,.3,.3,28),M('#e6e1f2'),0,.85,0),mesh(new THREE.CylinderGeometry(.1,.1,.35,16),M('#c9c4d8',{metalness:.6}),0,1.1,0));g.rotation.z=.9;return g};
+B.cig=function(ac){var g=new THREE.Group();
+ g.add(mesh(new THREE.CylinderGeometry(.12,.12,1.4,24),M('#f6f3ee',{roughness:.7}),0,.3,0),mesh(new THREE.CylinderGeometry(.122,.122,.55,24),M('#e08a2e',{roughness:.6}),0,-.68,0),
+ mesh(new THREE.CylinderGeometry(.11,.12,.08,24),GW('#ff4a1a',2.2),0,1.02,0));g.rotation.z=1.1;return g};
+B.cigar=function(ac){var g=new THREE.Group();
+ g.add(mesh(new THREE.CylinderGeometry(.22,.22,2,28),M('#6a3f1f',{roughness:.85}),0,0,0),mesh(new THREE.CylinderGeometry(.14,.22,.4,28),M('#5a3318',{roughness:.85}),0,1.15,0),
+ mesh(new THREE.TorusGeometry(.225,.03,8,28),M('#e8b923',{metalness:.7,roughness:.3}),0,.3,0).rotateX(Math.PI/2),mesh(new THREE.CylinderGeometry(.13,.14,.06,24),GW('#ff4a1a',2),0,1.37,0));g.rotation.z=1.1;return g};
+B.vape=function(ac){var g=new THREE.Group();
+ g.add(mesh(new THREE.CylinderGeometry(.24,.24,1.5,32),M('#1a1626',{metalness:.7,roughness:.25}),0,-.1,0),mesh(new THREE.CylinderGeometry(.24,.24,.6,32),GL('#cfe6ff',.4),0,.95,0),
+ mesh(new THREE.CylinderGeometry(.13,.19,.4,20),M('#d8d4e6',{metalness:.5}),0,1.45,0),mesh(new THREE.TorusGeometry(.245,.03,8,32),GW(ac,1.6),0,-.4,0).rotateX(Math.PI/2));g.rotation.z=.6;return g};
+B.pouch=function(ac){var g=new THREE.Group(),w=M('#f4f1fb',{roughness:.7});
+ [[0,0,0,0],[.12,.26,.1,.3]].forEach(function(p){var o=mesh(new THREE.BoxGeometry(1.3,.2,.85),w,p[0],p[1],p[2]);o.rotation.y=p[3];g.add(o)});
+ g.add(mesh(new THREE.CylinderGeometry(.18,.18,.02,24),GW(ac,.9),.1,.38,.1));return g};
+B.blotter=function(ac){var g=new THREE.Group(),w=M('#f4f1fb',{roughness:.8});
+ g.add(mesh(new THREE.BoxGeometry(1.7,.04,1.7),w));for(var i=1;i<4;i++){g.add(mesh(new THREE.BoxGeometry(1.7,.045,.015),M('#9b92b5'),0,0,-.85+i*.425),mesh(new THREE.BoxGeometry(.015,.045,1.7),M('#9b92b5'),-.85+i*.425,0,0))}
+ g.add(mesh(new THREE.CylinderGeometry(.34,.34,.05,32),GW(ac,.9),.21,0,.21),mesh(new THREE.CylinderGeometry(.14,.14,.06,24),GW('#ffffff',.9),.21,0,.21));return g};
+B.poppy=function(ac){var g=new THREE.Group();
+ var p=mesh(new THREE.SphereGeometry(.6,32,20),M('#b6c08a',{roughness:.6}),0,.3,0);p.scale.y=1.15;g.add(p,mesh(new THREE.CylinderGeometry(.5,.38,.08,24),M('#8f9966'),0,.95,0),mesh(new THREE.ConeGeometry(.2,.14,16),M('#8f9966'),0,1.04,0),
+ mesh(new THREE.CylinderGeometry(.04,.05,1.1,10),M('#7f8f5a'),0,-.7,0),mesh(new THREE.TorusGeometry(.38,.02,8,30),GW(ac,1.1),0,.35,0).rotateX(Math.PI/2));return g};
+B.cactus=function(ac){var g=new THREE.Group(),o=mesh(new THREE.DodecahedronGeometry(.9,0),new THREE.MeshStandardMaterial({color:'#6fae7a',flatShading:true,roughness:.7}));o.scale.y=.55;g.add(o);
+ var r=seedRand('peyote');for(var i=0;i<12;i++){g.add(mesh(new THREE.SphereGeometry(.07,10,8),M('#f6f1e6'),(r()-.5)*.4,.48,(r()-.5)*.4))}
+ g.add(mesh(new THREE.TorusGeometry(.7,.02,8,30),GW(ac,1.1),0,.1,0).rotateX(Math.PI/2));return g};
+B.trumpet=function(ac){var g=new THREE.Group();
+ g.add(lathe([[0,0],[.08,0],[.12,.8],[.3,1.5],[.55,1.9],[.62,2.0]],M('#f2e9ff',{roughness:.4,side:THREE.DoubleSide,emissive:ac,emissiveIntensity:.12})),mesh(new THREE.TorusGeometry(.6,.02,8,40),GW(ac,1.2),0,1.98,0).rotateX(Math.PI/2));return g};
+B.nut=function(ac){var g=new THREE.Group(),n=mesh(new THREE.SphereGeometry(.55,28,20),M('#8b5a2b',{roughness:.85}));n.scale.y=1.35;g.add(n);
+ [.2,.55,.85].forEach(function(s){var t=mesh(new THREE.TorusGeometry(.55*s+.02,.012,6,30),M('#4a2c12'));t.rotation.x=Math.PI/2;g.add(t);t.position.y=(s-.5)*.7*1.2});
+ g.add(mesh(new THREE.TorusGeometry(.5,.015,8,30),GW(ac,1),0,0,0).rotateY(0));return g};
+B.lotus=function(ac){var g=new THREE.Group();
+ for(var i=0;i<8;i++){var p=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),M('#5fb7ff',{emissive:'#2f7fe0',emissiveIntensity:.35,roughness:.4}));p.scale.set(.2,.62,.06);p.position.y=.62;var q=new THREE.Group();q.add(p);q.rotation.set(.62,0,0);var w=new THREE.Group();w.add(q);w.rotation.y=i*Math.PI/4;g.add(w)}
+ for(i=0;i<8;i++){var p2=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),M('#bfe6ff',{emissive:'#6fb7ff',emissiveIntensity:.2,roughness:.4}));p2.scale.set(.16,.45,.05);p2.position.y=.45;var q2=new THREE.Group();q2.add(p2);q2.rotation.set(.25,0,0);var w2=new THREE.Group();w2.add(q2);w2.rotation.y=i*Math.PI/4+Math.PI/8;g.add(w2)}
+ g.add(mesh(new THREE.SphereGeometry(.16,16,12),GW('#ffd24a',.9),0,.12,0));return g};
+B.orb=function(ac){var g=new THREE.Group();
+ g.add(mesh(new THREE.SphereGeometry(.5,32,24),GW(ac,1.1)),mesh(new THREE.IcosahedronGeometry(.9,1),new THREE.MeshBasicMaterial({color:ac,wireframe:true,transparent:true,opacity:.5})));
+ var a=mesh(new THREE.TorusGeometry(1.1,.02,8,64),GW('#ffffff',.8)),b=mesh(new THREE.TorusGeometry(1.1,.02,8,64),GW(ac,1));a.rotation.x=Math.PI/2.4;b.rotation.y=Math.PI/2.4;g.add(a,b);return g};
+
+function buildModel(drug,ac,forceMol){var f=forceMol?'mol':drug[4],fn=B[f]||B.mol,g=fn(ac,drug[0]);return fit(g,2.3)}
+function disposeTree(o){o.traverse(function(n){if(n.geometry)n.geometry.dispose();if(n.material){(Array.isArray(n.material)?n.material:[n.material]).forEach(function(m){m.dispose()})}})}
+function poseFor(f){return(f==='pill'||f==='blotter'||f==='pouch'||f==='cube'||f==='cactus'||f==='cup')?[.85,-.5]:[.3,-.55]}
+
+/* ===== shared viewer: scene + lights + floor ring + particles ===== */
+function makeViewer(canvas,opt){
+ opt=opt||{};var R=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,preserveDrawingBuffer:!!opt.keep});
+ R.setPixelRatio(opt.pr||Math.min(window.devicePixelRatio||1,2));R.outputEncoding=THREE.sRGBEncoding;
+ var S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,50);cam.position.set(0,.15,opt.z||4.6);
+ S.add(new THREE.AmbientLight(0x8877aa,.75));
+ var key=new THREE.DirectionalLight(0xffffff,1),acc=new THREE.PointLight(0xff2d6f,1.9,14),hot=new THREE.PointLight(0x19e3ff,1.1,14);
+ key.position.set(3,4,5);acc.position.set(-3,1.5,2.5);hot.position.set(3,-2,-2);S.add(key,acc,hot);
+ var pivot=new THREE.Group();S.add(pivot);
+ var ring=new THREE.Mesh(new THREE.TorusGeometry(1.5,.012,8,90),new THREE.MeshBasicMaterial({color:0xff2d6f}));ring.rotation.x=Math.PI/2;ring.position.y=-1.4;
+ var ring2=ring.clone();ring2.scale.setScalar(1.25);ring2.material=new THREE.MeshBasicMaterial({color:0xffe600,transparent:true,opacity:.5});
+ if(!opt.nofloor){S.add(ring,ring2)}
+ var pts=null;if(opt.particles){var n=70,pa=new Float32Array(n*3),r=seedRand('p'+(opt.particles||1));for(var i=0;i<n;i++){pa[i*3]=(r()-.5)*7;pa[i*3+1]=(r()-.5)*4.5;pa[i*3+2]=(r()-.5)*5-1}
+  var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pa,3));pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xff2d6f,size:.035,transparent:true,opacity:.8}));S.add(pts)}
+ var V={R:R,S:S,cam:cam,pivot:pivot,model:null,ry:0,rx:.0,vy:0,drag:false,lx:0,ly:0,run:false,raf:0,auto:opt.auto==null?.006:opt.auto,tick:null};
+ V.accent=function(c){acc.color.set(c);ring.material.color.set(c);if(pts)pts.material.color.set(c)};
+ V.set=function(m,pose){if(V.model){pivot.remove(V.model);disposeTree(V.model)}V.model=m;pivot.add(m);pose=pose||[.3,-.55];V.rx=pose[0];V.ry=pose[1];V.vy=0;pivot.rotation.set(V.rx,V.ry,0)};
+ V.size=function(){var w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ V.frame=function(t){if(V.tick)V.tick(t);if(!V.drag){V.ry+=V.auto+V.vy;V.vy*=.95}pivot.rotation.set(V.rx,V.ry,0);if(pts)pts.rotation.y+=.0008;R.render(S,cam)};
+ V.loop=function(t){if(!V.run)return;V.frame(t);V.raf=requestAnimationFrame(V.loop)};
+ V.start=function(){if(V.run)return;V.run=true;V.size();V.raf=requestAnimationFrame(V.loop)};
+ V.stop=function(){V.run=false;cancelAnimationFrame(V.raf)};
+ canvas.addEventListener('pointerdown',function(e){V.drag=true;V.lx=e.clientX;V.ly=e.clientY;try{canvas.setPointerCapture(e.pointerId)}catch(x){}});
+ canvas.addEventListener('pointermove',function(e){if(!V.drag)return;var dx=e.clientX-V.lx,dy=e.clientY-V.ly;V.lx=e.clientX;V.ly=e.clientY;V.ry+=dx*.011;V.vy=dx*.0016;V.rx=Math.max(-1.2,Math.min(1.4,V.rx+dy*.008))});
+ function up(){V.drag=false}canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);canvas.addEventListener('lostpointercapture',up);
+ return V}
+
+</script>
+<script>
+/* ===== UI ===== */
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var LADDER=['#00ffc8','#39ff6a','#8dff3a','#d4ff3f','#ffe600','#ffb800','#ff8a1f','#ff5a1f','#ff2d2d','#ff1a6b','#ff00aa'];
+var HELP_URL='https://mehdimaani01.github.io/transcendence-human/';
+var T={
+en:{sub:'Know what the <b>temptation</b> costs.',lead:'{n} substances, from coffee to fentanyl. Each one turns in 3D, with what the high feels like, how it hurts you and what to do in an emergency. Educational only: no doses, no how-to.',
+ s1:'Substances',s2:'Categories',s3:'Danger 8 or higher',hint:'Drag to rotate',ph:'Search a substance or category',all:'All',sc:'Group by category',sh:'Most dangerous first',sl:'Least dangerous first',sa:'A to Z',
+ showing:'Showing {a} of {b}',none:'Nothing matches that search.',high:'What the high feels like',harm:'How it harms you',lt:'Long-term damage',od:'Overdose and emergency',wd:'Withdrawal and dependence',cat:'About this group',
+ danger:'Danger',add:'Addiction',odl:'Overdose',prev:'Previous',next:'Next',close:'Close',toForm:'Show real form',toMol:'Show abstract molecule',vnote:'Stylized 3D, not a scientific structure.',vfail:'3D preview needs WebGL, which this browser has turned off.',
+ l0:'None',l1:'Low',l2:'Moderate',l3:'High',l4:'Severe',l5:'Extreme',
+ legH:'How to read the <em>danger score</em>',legP:'Each substance gets a danger score from 0 to 10, plus addiction and overdose ratings out of 5. These are editorial estimates built from general harm research, not exact measurements. Strength, mixing, health and fake products change everything.',
+ d1:'Small physical harm for most people, but never zero.',d2:'Real harm with regular use: dependence, mental health or long-term damage.',d3:'Serious harm. Dependence, organ damage or injury is likely.',d4:'Very high risk of addiction or death, even from one occasion.',d5:'Among the deadliest. A tiny mistake can kill.',d0:'No substance at all.',
+ helpH:'Tempted? <em>Pause here.</em>',helpP:'A craving is a signal, not an order. It passes, usually faster than it feels. Talking to one person you trust, or a doctor, changes the odds more than willpower alone.',
+ emH:'In an emergency',emP:'Call your emergency number right away. In Iran that is',emP2:'Say exactly what was taken, how much, and when. Never leave the person alone, and lay them on their side if they are drowsy.',
+ deepH:'Go deeper',deepP:'Transcendence Human is the companion project: the human mind, neuroscience, addiction psychology and recovery, in Persian and English.',deepB:'Open Transcendence Human',
+ f1:'temptation420 is an educational project. It gives no doses, no recipes and no ways to get or use drugs, and it is not medical advice.',f2:'Danger, addiction and overdose scores are approximate editorial ratings. 3D models are stylized illustrations.',
+ tape:['Warning','Educational only','No dosing','No how-to','Know the cost']},
+fa:{sub:'ببین <b>وسوسه</b> چه بهایی داره.',lead:'{n} ماده، از قهوه تا فنتانیل. هر کدوم سه‌بعدی می‌چرخه، با توضیح اینکه حالش چطوره، چطور آسیب می‌زنه و در اورژانس چه باید کرد. فقط آموزشی: بدون دوز و بدون روش تهیه یا مصرف.',
+ s1:'ماده',s2:'دسته',s3:'خطر ۸ و بالاتر',hint:'برای چرخوندن بکش',ph:'جستجوی ماده یا دسته',all:'همه',sc:'گروه‌بندی بر اساس دسته',sh:'خطرناک‌ترین اول',sl:'کم‌خطرترین اول',sa:'الفبایی',
+ showing:'نمایش {a} از {b}',none:'چیزی با این جستجو پیدا نشد.',high:'حال مصرف‌کننده چطوره',harm:'چطور آسیب می‌زنه',lt:'آسیب بلندمدت',od:'اوردوز و اورژانس',wd:'ترک و وابستگی',cat:'درباره این گروه',
+ danger:'خطر',add:'اعتیاد',odl:'اوردوز',prev:'قبلی',next:'بعدی',close:'بستن',toForm:'نمایش شکل واقعی',toMol:'نمایش مولکول انتزاعی',vnote:'سه‌بعدی نمادین است، ساختار علمی نیست.',vfail:'پیش‌نمایش سه‌بعدی به WebGL نیاز داره که این مرورگر خاموشش کرده.',
+ l0:'ندارد',l1:'کم',l2:'متوسط',l3:'بالا',l4:'شدید',l5:'فوق‌العاده',
+ legH:'نمره‌ی <em>خطر</em> رو چطور بخونیم',legP:'هر ماده یک نمره‌ی خطر از ۰ تا ۱۰ داره، به‌علاوه امتیاز اعتیاد و اوردوز از ۵. این‌ها برآوردهای تحریریه بر پایه‌ی پژوهش‌های کلی درباره‌ی آسیب مواد هستن، نه اندازه‌گیری دقیق. قدرت ماده، ترکیب، وضعیت سلامت و محصولات تقلبی همه‌چیز رو عوض می‌کنه.',
+ d1:'برای بیشتر آدم‌ها آسیب فیزیکی کم، ولی هیچ‌وقت صفر نیست.',d2:'آسیب واقعی با مصرف منظم: وابستگی، سلامت روان یا آسیب بلندمدت.',d3:'آسیب جدی. وابستگی، آسیب اندام یا حادثه محتماله.',d4:'خطر خیلی بالای اعتیاد یا مرگ، حتی با یک بار مصرف.',d5:'از کشنده‌ترین‌ها. یک اشتباه کوچک می‌تونه بکشه.',d0:'اصلاً ماده‌ای نیست.',
+ helpH:'وسوسه شدی؟ <em>همین‌جا مکث کن.</em>',helpP:'ولع یک علامته، نه یک دستور. می‌گذره، معمولاً زودتر از چیزی که حس می‌شه. حرف زدن با یک نفر مورد اعتماد یا پزشک، شانس رو بیشتر از اراده‌ی تنها عوض می‌کنه.',
+ emH:'در شرایط اورژانسی',emP:'فوراً به شماره‌ی اورژانس زنگ بزن. در ایران اون شماره',emP2:'دقیق بگو چی مصرف شده، چقدر و کی. فرد رو تنها نذار و اگه خواب‌آلوده‌ست به پهلو بخوابونش.',
+ deepH:'عمیق‌تر شو',deepP:'ترنسندنس هیومن پروژه‌ی همراهه: ذهن انسان، علوم اعصاب، روان‌شناسی اعتیاد و بهبودی، به فارسی و انگلیسی.',deepB:'باز کردن Transcendence Human',
+ f1:'temptation420 یک پروژه‌ی آموزشیه. دوز، دستور ساخت یا راه تهیه و مصرف مواد نمی‌ده و توصیه‌ی پزشکی نیست.',f2:'نمره‌های خطر، اعتیاد و اوردوز برآورد تقریبی تحریریه‌ست. مدل‌های سه‌بعدی تصویرسازی نمادین‌ان.',
+ tape:['هشدار','فقط آموزشی','بدون دوز','بدون روش مصرف','بهاش رو بدون']}
+};
+var lang='fa';try{lang=localStorage.getItem('t420lang')||'fa'}catch(e){}
+function tr(k){return T[lang][k]}
+var li=function(){return lang==='fa'?1:0};
+var byId={};D.forEach(function(d){byId[d[0]]=d});
+var CK=Object.keys(CATS);
+var st={cat:'all',q:'',sort:'cat'},thumbs={},cur=null,mol=false,no3d=false,MV=null,HV=null,TR=null,tq=[],tbusy=false,io=null;
+function hexA(h,a){var n=parseInt(h.slice(1),16);return'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function lvKey(d){return d===0?0:d<=3?1:d<=5?2:d<=7?3:d<=9?4:5}
+function seg(d){var s='';for(var i=1;i<=10;i++){s+=i<=d?'<i class="on" style="--c:'+LADDER[i]+'"></i>':'<i></i>'}return s}
+function seg5(v,c){var s='';for(var i=1;i<=5;i++){s+=i<=v?'<i class="on" style="--c:'+c+'"></i>':'<i></i>'}return s}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function nm(d){return lang==='fa'?d[2]:d[1]}function alt(d){return lang==='fa'?d[1]:d[2]}
+function cvars(d){var c=CATS[d[3]].c;return'--ac:'+c+';--acA:'+hexA(c,.3)+';--acB:'+hexA(c,.55)+';--dc:'+LADDER[d[5]]}
+
+/* ----- static text ----- */
+function applyText(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+ $$('[data-i]').forEach(function(e){var v=tr(e.getAttribute('data-i'));e.innerHTML=v.replace('{n}',D.length)});
+ $('#q').placeholder=tr('ph');$('#q').setAttribute('aria-label',tr('ph'));
+ $$('#sort option').forEach(function(o){o.textContent=tr(o.value)});
+ $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
+ var tp=tr('tape'),h='';for(var k=0;k<8;k++){tp.forEach(function(x){h+='<span>'+x+' //</span>'})}$('#tickIn').innerHTML=h;
+ $('#mclose').setAttribute('aria-label',tr('close'));
+ var sc=$('#scale'),ls=[0,'1-3','4-5','6-7','8-9',10],cl=[0,2,4,6,8,10],ks=['l0','l1','l2','l3','l4','l5'],dk=['d0','d1','d2','d3','d4','d5'],o='';
+ for(var i=0;i<6;i++){o+='<div style="--c:'+LADDER[cl[i]]+'"><b>'+ls[i]+' &middot; '+tr(ks[i])+'</b><span>'+tr(dk[i])+'</span></div>'}sc.innerHTML=o}
+
+/* ----- chips + grid ----- */
+function renderChips(){var h='<button class="chip" data-c="all" aria-pressed="'+(st.cat==='all')+'">'+tr('all')+' <small>'+D.length+'</small></button>';
+ CK.forEach(function(k){var n=D.filter(function(d){return d[3]===k}).length,c=CATS[k].c;
+  h+='<button class="chip" data-c="'+k+'" style="--cc:'+c+';--cca:'+hexA(c,.5)+'" aria-pressed="'+(st.cat===k)+'">'+CATS[k].n[li()]+' <small>'+n+'</small></button>'});
+ $('#chips').innerHTML=h}
+function list(){var q=st.q.trim().toLowerCase(),L=D.filter(function(d){
+  if(st.cat!=='all'&&d[3]!==st.cat)return false;if(!q)return true;
+  return(d[0]+' '+d[1]+' '+d[2]+' '+CATS[d[3]].n[0]+' '+CATS[d[3]].n[1]).toLowerCase().indexOf(q)>-1});
+ if(st.sort==='sh')L=L.slice().sort(function(a,b){return b[5]-a[5]||a[1].localeCompare(b[1])});
+ else if(st.sort==='sl')L=L.slice().sort(function(a,b){return a[5]-b[5]||a[1].localeCompare(b[1])});
+ else if(st.sort==='sa')L=L.slice().sort(function(a,b){return a[1].localeCompare(b[1])});
+ return L}
+function renderGrid(){var L=list(),h='';
+ L.forEach(function(d){var c=CATS[d[3]],ini=d[1].replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase();
+  h+='<button class="card" data-id="'+d[0]+'" style="'+cvars(d)+'" aria-label="'+esc(nm(d))+'"><div class="thumb"><span class="ph">'+ini+'</span><img alt="" data-t="'+d[0]+'" hidden><span class="lvl">'+d[5]+'/10</span></div>'+
+  '<div class="cb"><span class="tag">'+c.n[li()]+'</span><h3>'+esc(nm(d))+'</h3><small>'+esc(alt(d))+'</small><div class="seg">'+seg(d[5])+'</div>'+
+  '<div class="pips"><span>'+tr('add')+' <b>'+d[6]+'</b>/5</span><span>'+tr('odl')+' <b>'+d[7]+'</b>/5</span></div></div></button>'});
+ $('#grid').innerHTML=h||'<p class="empty">'+tr('none')+'</p>';
+ $('#count').textContent=tr('showing').replace('{a}',L.length).replace('{b}',D.length);
+ $$('#grid img').forEach(function(im){var id=im.dataset.t;if(thumbs[id])showThumb(im,thumbs[id]);else if(!no3d&&io)io.observe(im.closest('.card'))})}
+function showThumb(im,u){im.src=u;im.hidden=false;var p=im.parentNode.querySelector('.ph');if(p)p.hidden=true}
+
+/* ----- thumbnails (one shared offscreen renderer) ----- */
+function thumbInit(){if(TR||no3d)return;try{var c=document.createElement('canvas');TR=makeViewer(c,{keep:true,pr:1,nofloor:true,auto:0,z:4.5});TR.R.setSize(260,260,false);TR.cam.aspect=1;TR.cam.updateProjectionMatrix()}catch(e){no3d=true;TR=null}}
+function pump(){if(tbusy||!tq.length||no3d)return;thumbInit();if(no3d)return;tbusy=true;
+ requestAnimationFrame(function(){var id=tq.shift();
+  if(thumbs[id]===undefined){try{var d=byId[id],ac=CATS[d[3]].c;TR.accent(ac);TR.set(buildModel(d,ac),poseFor(d[4]));TR.frame(0);thumbs[id]=TR.R.domElement.toDataURL('image/png')}catch(e){thumbs[id]=''}}
+  if(thumbs[id])$$('img[data-t="'+id+'"]').forEach(function(im){showThumb(im,thumbs[id])});
+  tbusy=false;pump()})}
+function setupIO(){if(!('IntersectionObserver'in window)){return}
+ io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var id=e.target.dataset.id;if(thumbs[id]===undefined&&tq.indexOf(id)<0)tq.push(id);pump()})},{rootMargin:'300px'})}
+
+/* ----- modal ----- */
+function info(d){var c=CATS[d[3]],L=li(),dk=LADDER[d[5]],h='';
+ h+='<div><h2>'+esc(nm(d))+'</h2><div class="alt">'+esc(alt(d))+'</div><span class="pill">'+c.n[L]+'</span></div>';
+ h+='<div class="meter" style="--dc:'+dk+'"><div class="top2"><span>'+tr('danger')+' &middot; '+tr('l'+lvKey(d[5]))+'</span><b>'+d[5]+'/10</b></div><div class="seg">'+seg(d[5])+'</div>'+
+  '<div class="minis"><div>'+tr('add')+' '+d[6]+'/5<div class="seg" style="margin-top:4px">'+seg5(d[6],'#ff8a1f')+'</div></div><div>'+tr('odl')+' '+d[7]+'/5<div class="seg" style="margin-top:4px">'+seg5(d[7],'#ff2d6f')+'</div></div></div></div>';
+ h+='<div class="ps"><h3>'+tr('high')+'</h3><p>'+esc(d[8+L])+'</p></div>';
+ h+='<div class="ps"><h3>'+tr('harm')+'</h3><p>'+esc(d[10+L])+'</p></div>';
+ h+='<div class="ps"><h3>'+tr('lt')+'</h3><p>'+esc(c.lt[L])+'</p></div>';
+ h+='<div class="ps em"><h3>'+tr('od')+'</h3><p>'+esc(c.od[L])+'</p></div>';
+ h+='<div class="ps"><h3>'+tr('wd')+'</h3><p>'+esc(c.wd[L])+'</p></div>';
+ h+='<div class="ps"><h3>'+tr('cat')+' &middot; '+c.n[L]+'</h3><p>'+esc(c.b[L])+'</p></div>';
+ h+='<div class="nav"><button id="mprev">&larr; '+tr('prev')+'</button><button id="mnext">'+tr('next')+' &rarr;</button></div>';
+ return h}
+function fillModal(){var d=byId[cur];if(!d)return;$('#dlg').setAttribute('style',cvars(d));$('#info').innerHTML=info(d);
+ $('#vmode').hidden=(d[4]==='mol');$('#vmode').textContent=mol?tr('toForm'):tr('toMol');$('#vnote').textContent=tr('vnote');$('#vfail').textContent=tr('vfail');
+ if(MV){var ac=CATS[d[3]].c;MV.accent(ac)}}
+function loadModel(){var d=byId[cur];if(!d||!MV)return;var ac=CATS[d[3]].c;MV.accent(ac);MV.set(buildModel(d,ac,mol),poseFor(mol?'mol':d[4]))}
+function openM(id){cur=id;mol=false;$('#modal').classList.add('open');document.body.style.overflow='hidden';
+ if(!MV&&!no3d){try{MV=makeViewer($('#mcanvas'),{particles:1,z:4.6})}catch(e){no3d=true}}
+ $('#vfail').hidden=!no3d;fillModal();
+ if(MV){requestAnimationFrame(function(){MV.size();loadModel();MV.start()})}
+ $('#dlg').scrollTop=0;$('#info').scrollTop=0;setTimeout(function(){$('#mclose').focus()},30)}
+function closeM(){$('#modal').classList.remove('open');document.body.style.overflow='';if(MV)MV.stop()}
+function step(n){var L=list(),i=L.findIndex(function(d){return d[0]===cur});if(i<0||!L.length)return;var d=L[(i+n+L.length)%L.length];cur=d[0];mol=false;fillModal();loadModel();$('#info').scrollTop=0;$('#dlg').scrollTop=0}
+
+/* ----- hero scene ----- */
+function heroInit(){try{
+ var c=$('#hcanvas');HV=makeViewer(c,{particles:2,z:7,auto:.0035,nofloor:true});HV.rx=.32;
+ var ids=['pill','crystal','bottle','caps','mol','leaf','blotter','shroom'],rep=['mdma','cocaine','liquor','adderall','weed','lsd','mushrooms','cigarettes'],items=[];
+ var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.05,1),new THREE.MeshBasicMaterial({color:0xffe600,wireframe:true,transparent:true,opacity:.55}));HV.pivot.add(core);
+ var heart=new THREE.Mesh(new THREE.SphereGeometry(.42,24,16),new THREE.MeshBasicMaterial({color:0xff2d6f}));HV.pivot.add(heart);
+ rep.forEach(function(id,i){var d=byId[id],ac=CATS[d[3]].c,m=buildModel(d,ac),a=i/rep.length*Math.PI*2,r=2.45;m.scale.multiplyScalar(.52);m.position.set(Math.cos(a)*r,0,Math.sin(a)*r);m.userData.p=i;HV.pivot.add(m);items.push(m)});
+ HV.tick=function(t){core.rotation.x=t*.0004;core.rotation.y=t*.0006;heart.scale.setScalar(1+Math.sin(t*.004)*.12);items.forEach(function(m,i){m.position.y=Math.sin(t*.0014+i*1.3)*.35;m.rotation.y+=.012;m.rotation.x+=.004})};
+ HV.accent('#ff2d6f');HV.size();
+ if('IntersectionObserver'in window){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?HV.start():HV.stop()})}).observe(c)}else{HV.start()}
+ }catch(e){HV=null;$('#hbox').style.display='none'}}
+
+/* ----- events ----- */
+function bind(){
+ $('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;st.cat=b.dataset.c;renderChips();renderGrid()});
+ $('#q').addEventListener('input',function(e){st.q=e.target.value;renderGrid()});
+ $('#sort').addEventListener('change',function(e){st.sort=e.target.value;renderGrid()});
+ $('#grid').addEventListener('click',function(e){var b=e.target.closest('.card');if(b)openM(b.dataset.id)});
+ $('#mclose').addEventListener('click',closeM);
+ $('#modal').addEventListener('click',function(e){if(e.target===$('#modal'))closeM()});
+ $('#info').addEventListener('click',function(e){if(e.target.id==='mprev')step(-1);if(e.target.id==='mnext')step(1)});
+ $('#vmode').addEventListener('click',function(){mol=!mol;fillModal();loadModel()});
+ document.addEventListener('keydown',function(e){if(!$('#modal').classList.contains('open'))return;if(e.key==='Escape')closeM();else if(e.key==='ArrowRight')step(lang==='fa'?-1:1);else if(e.key==='ArrowLeft')step(lang==='fa'?1:-1)});
+ $$('.lang button').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.l;try{localStorage.setItem('t420lang',lang)}catch(x){}
+  applyText();renderChips();renderGrid();if($('#modal').classList.contains('open'))fillModal()})});
+ window.addEventListener('resize',function(){if(HV)HV.size();if(MV&&MV.run)MV.size()});
+ $('#helpLink').href=HELP_URL}
+
+if(typeof THREE==='undefined'){no3d=true}
+setupIO();applyText();renderChips();renderGrid();bind();
+$('#nsub').textContent=D.length;$('#ncat').textContent=CK.length-1;$('#nhi').textContent=D.filter(function(d){return d[5]>=8}).length;
+if(!no3d){heroInit()}else{$('#hbox').style.display='none'}
+})();
+
+</script>
+</body>
+</html>
